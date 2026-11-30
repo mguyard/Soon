@@ -46,6 +46,13 @@ enum Snapshots {
             }
         }
         describe(menu, indent: "")
+        // Évènements masqués par les filtres de cette app : raison, sans le titre (longueur seule).
+        lines.append("")
+        lines.append("Masqués par les filtres :")
+        for meeting in controller.meetings {
+            guard let reason = EventFilter.exclusion(of: meeting, settings: controller.preferences.filterSettings) else { continue }
+            lines.append("- [titre \(meeting.title.count) car.] journée=\(meeting.isAllDay) plusieurs jours=\(meeting.showsAsAllDay && !meeting.isAllDay) dispo=\(meeting.availability) statut=\(meeting.participationStatus) → \(reason.rawValue)")
+        }
         // Réunions sans lien : seulement les domaines des adresses trouvées (pour améliorer la détection).
         lines.append("")
         lines.append("Sans lien détecté :")

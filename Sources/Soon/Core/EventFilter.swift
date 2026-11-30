@@ -22,22 +22,32 @@ struct FilterSettings: Equatable, Sendable {
     }
 }
 
+/// Raison pour laquelle un évènement est masqué (diagnostic, captures).
+enum FilterExclusion: String, Sendable {
+    case disabledCalendar, allDay, declined, pending, tentative, free, withoutAttendees, withoutVideoLink, keyword
+}
+
 /// Logique pure, testée.
 enum EventFilter {
     static func isIncluded(_ meeting: Meeting, settings: FilterSettings) -> Bool {
-        if settings.disabledCalendarIDs.contains(meeting.calendarID) { return false }
-        if settings.hideAllDay && meeting.isAllDay { return false }
+        exclusion(of: meeting, settings: settings) == nil
+    }
+
+    /// Premier filtre qui masque l'évènement, ou nil s'il est affiché.
+    static func exclusion(of meeting: Meeting, settings: FilterSettings) -> FilterExclusion? {
+        if settings.disabledCalendarIDs.contains(meeting.calendarID) { return .disabledCalendar }
+        if settings.hideAllDay && meeting.showsAsAllDay { return .allDay }
         switch meeting.participationStatus {
-        case .declined where settings.hideDeclined: return false
-        case .pending where settings.hidePending: return false
-        case .tentative where settings.hideTentative: return false
+        case .declined where settings.hideDeclined: return .declined
+        case .pending where settings.hidePending: return .pending
+        case .tentative where settings.hideTentative: return .tentative
         default: break
         }
-        if settings.hideFree && meeting.availability == .free { return false }
-        if settings.hideWithoutAttendees && !meeting.hasAttendees { return false }
-        if settings.hideWithoutVideoLink && meeting.link == nil { return false }
-        if matchesExcludedKeyword(meeting.title, keywords: settings.excludedKeywords) { return false }
-        return true
+        if settings.hideFree && meeting.availability == .free { return .free }
+        if settings.hideWithoutAttendees && !meeting.hasAttendees { return .withoutAttendees }
+        if settings.hideWithoutVideoLink && meeting.link == nil { return .withoutVideoLink }
+        if matchesExcludedKeyword(meeting.title, keywords: settings.excludedKeywords) { return .keyword }
+        return nil
     }
 
     static func apply(_ meetings: [Meeting], settings: FilterSettings) -> [Meeting] {

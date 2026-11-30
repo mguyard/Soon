@@ -55,6 +55,33 @@ struct EventFilterTests {
     }
 }
 
+@Suite("Évènements sur plusieurs jours et raisons des filtres")
+struct MultiDayTests {
+    @Test("Un évènement de 24 h ou plus avec des heures s'affiche comme un évènement sur la journée")
+    func multiDayTimed() {
+        let congress = Fixture.meeting("Congrès", "2026-11-30 09:00", "2026-12-02 18:00", link: nil)
+        let meeting = Fixture.meeting("Point", "2026-12-01 10:00", "2026-12-01 11:00")
+        #expect(congress.showsAsAllDay)
+        #expect(!meeting.showsAsAllDay)
+        // Ni « en cours », ni décompte, ni alerte, ni Concentration : seule la réunion compte.
+        #expect(Scheduler.timed([congress, meeting]).map(\.title) == ["Point"])
+        #expect(Scheduler.current(in: [congress, meeting], at: Fixture.date("2026-12-01 09:30")) == nil)
+        // Masqué avec « évènements sur la journée » ; il occupe toujours le temps des créneaux.
+        #expect(EventFilter.exclusion(of: congress, settings: FilterSettings()) == .allDay)
+        #expect(FreeSlotFinder.blocksTime(congress, disabledCalendarIDs: []))
+    }
+
+    @Test("Une journée « disponible » est masquée par le filtre « Disponible », même journées affichées")
+    func freeAllDayReason() {
+        var settings = FilterSettings()
+        settings.hideAllDay = false
+        let off = Fixture.meeting("OFF", "2026-12-01 00:00", "2026-12-02 00:00", availability: .free, allDay: true)
+        #expect(EventFilter.exclusion(of: off, settings: settings) == .free)
+        settings.hideFree = false
+        #expect(EventFilter.exclusion(of: off, settings: settings) == nil)
+    }
+}
+
 @Suite("Résumé du jour")
 struct DaySummaryTests {
     let day = Fixture.date("2026-12-01 00:00")  // mardi

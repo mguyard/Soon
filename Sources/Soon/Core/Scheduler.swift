@@ -10,7 +10,7 @@ enum Scheduler {
 
     /// Réunions avec un horaire (sans les journées entières), triées par début.
     static func timed(_ meetings: [Meeting]) -> [Meeting] {
-        meetings.filter { !$0.isAllDay && $0.end > $0.start }.sorted { ($0.start, $0.end) < ($1.start, $1.end) }
+        meetings.filter { !$0.showsAsAllDay && $0.end > $0.start }.sorted { ($0.start, $0.end) < ($1.start, $1.end) }
     }
 
     /// Réunion en cours ; s'il y en a plusieurs, celle qui a commencé le plus récemment.

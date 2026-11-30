@@ -54,7 +54,7 @@ final class AILinkQueue {
     func enqueue(_ meetings: [Meeting], now: Date) {
         let horizon = now.addingTimeInterval(86_400)
         let candidates = meetings.filter { meeting in
-            meeting.link == nil && !meeting.isAllDay && meeting.end > now && meeting.start < horizon
+            meeting.link == nil && !meeting.showsAsAllDay && meeting.end > now && meeting.start < horizon
                 && !(meeting.notes ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                 && entries[Self.key(for: meeting)] == nil
                 && (failures[Self.key(for: meeting)].map { now.timeIntervalSince($0) > Self.retryDelay } ?? true)

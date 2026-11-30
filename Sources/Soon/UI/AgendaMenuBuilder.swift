@@ -102,7 +102,7 @@ enum AgendaMenuBuilder {
         let tomorrowEnd = calendar.date(byAdding: .day, value: 1, to: today.end) ?? today.end.addingTimeInterval(86_400)
         let todays = context.meetings.filter { $0.start < today.end && $0.end > today.start }
         let timed = Scheduler.timed(todays)
-        let allDay = todays.filter(\.isAllDay)
+        let allDay = todays.filter(\.showsAsAllDay)
         let inProgress = timed.filter { $0.isInProgress(at: context.now) }
         let upcoming = timed.filter { $0.start > context.now }
         let earlier = timed.filter { $0.end <= context.now && $0.start >= today.start }

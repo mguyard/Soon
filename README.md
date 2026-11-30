@@ -198,6 +198,8 @@ In **Settings › Calendars**, check the calendars Soon uses, grouped by account
 
 Hidden events are ignored everywhere: menu bar, agenda, alerts, Focus, shortcut and daily summary.
 
+Events lasting 24 hours or more, even with times (a conference, a trip), count as all-day events: they show under **All Day** on each day, with no countdown, alert or Focus. They still take up time for the available slots.
+
 ### Focus during meetings
 
 macOS doesn't let apps switch Focus directly: Soon runs two shortcuts of yours instead, one at the start and one at the end of meetings.

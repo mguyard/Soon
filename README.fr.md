@@ -198,6 +198,8 @@ Dans **Réglages › Calendriers**, cochez les calendriers utilisés par Soon, g
 
 Les évènements masqués sont ignorés partout : barre des menus, agenda, alertes, Concentration, raccourci et résumé du jour.
 
+Les évènements de 24 heures ou plus, même avec des heures (un congrès, un voyage), comptent comme des évènements sur la journée : ils s'affichent dans **Toute la journée**, chaque jour, sans décompte, alerte ni Concentration. Ils occupent toujours le temps des créneaux disponibles.
+
 ### Concentration pendant les réunions
 
 macOS ne laisse pas les apps changer de mode de Concentration : Soon lance à la place deux de vos raccourcis, l'un au début et l'autre à la fin des réunions.

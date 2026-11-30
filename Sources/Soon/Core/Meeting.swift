@@ -49,6 +49,14 @@ struct Meeting: Identifiable, Hashable, Sendable {
     var hasAttendees: Bool { attendeeCount > 0 }
     var duration: TimeInterval { end.timeIntervalSince(start) }
 
+    /// Durée à partir de laquelle un évènement avec des heures compte comme « sur la journée ».
+    static let multiDayThreshold: TimeInterval = 24 * 3600
+
+    /// Évènement sur la journée, ou de 24 h ou plus (congrès, voyage, absence saisie avec des
+    /// heures) : affiché dans « Toute la journée », sans décompte, alerte ni Concentration.
+    /// Les créneaux disponibles gardent les vraies heures (`isAllDay`).
+    var showsAsAllDay: Bool { isAllDay || duration >= Self.multiDayThreshold }
+
     /// Copie avec un autre lien (résultat d'Apple Intelligence).
     func with(link: MeetingLink?) -> Meeting {
         Meeting(id: id, eventIdentifier: eventIdentifier, title: title, start: start, end: end,

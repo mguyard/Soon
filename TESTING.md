@@ -29,6 +29,7 @@ Tip: **Settings › Alerts › Show a Test Alert** shows the alert at any time. 
 - [ ] **No link**: a meeting without a link opens in Calendar, from the menu and from the alert.
 - [ ] **Shortcut**: **⌃⌥J** joins the next meeting (within 5 minutes) or the current one; with nothing to join, a beep and **No meeting to join** under the icon, gone after 2 seconds.
 - [ ] **⌥-click** on a meeting in the menu opens it in Calendar.
+- [ ] **Multi-day events**: an all-day event over several days shows under **All Day** on each day; an event of 24 hours or more with times (Monday 9:00 to Wednesday 18:00) shows there too, never as **In Progress**, and triggers neither alert nor Focus.
 - [ ] **Calendar colors**: each meeting of the menu starts with a dot in its calendar's color (the color set in Calendar), also visible when the row is highlighted; hovering the row shows the calendar's name.
 
 ## Alert before a meeting
