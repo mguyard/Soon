@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to Soon. Versions follow [semantic versioning](https://semver.org). Release notes on GitHub list every merged pull request.
+
+## 1.0.0 — unreleased
+
+First version.
+
+- **Menu bar** (M1): time until the next meeting, with four display modes (countdown only by default, countdown and title, icon only, start time), optional time remaining during a meeting, lookahead window limited to today's meetings, tooltip with the next meeting and the daily summary. Monospaced digits, one refresh per minute.
+- **Calendars and filters** (M1): calendars grouped by account, new calendars enabled automatically, filters for all-day, declined, unanswered, tentative, "Free" events, events without attendees or without a video link, and title keywords.
+- **Joining** (M2): link detection in the event URL, location and notes (Teams, Zoom, Google Meet, Webex, Slack, FaceTime, GoTo Meeting, Whereby, Jitsi, Amazon Chime), Safe Links / Proofpoint / Google redirects unwrapped, native apps for Teams, Zoom and Webex, choice of browser. Tested on a corpus of 34 fictitious invitations.
+- **Agenda menu** (M2): daily summary, in progress, next, earlier today, tomorrow; ⌥-click opens the event in Calendar.
+- **Keyboard shortcuts** (M2): join the next meeting (⌃⌥J), open the menu (none by default).
+- **Alert** (M3): before each meeting, a notification-style Liquid Glass card in the top-right corner that follows the system appearance, above full-screen apps, on every screen or the main one; it never takes the keyboard and stays until answered (or 5 min after the start). Join, Snooze (1, 2 or 5 min, capped at start + 5 min), Dismiss, with ↩, ⌘S and Esc once clicked; catch-up after sleep; hidden from screen sharing by default.
+- **Available slots**: the next three free slots over two weeks, from the menu or a shortcut, copied with their full date; working days and hours, lunch break, meeting length (1 h by default), free time around events, earliest start and spreading (one per half day or per day) in Settings › Availability.
+- **Focus** (M4): two shortcuts of your choice at the start and end of meetings, kept on across back-to-back meetings.
+- **Apple Intelligence** (M5): meeting link found by the on-device model when detection fails, kept only if it appears word for word in the invitation; optional one-sentence daily summary.
+- **Polish** (M6): English and French, VoiceOver labels and announcements, Reduce motion, Reduce transparency and Increase contrast in the alert, Liquid Glass icon, welcome tour, update check, signed .dmg.

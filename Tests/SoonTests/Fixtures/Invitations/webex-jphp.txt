@@ -1,0 +1,7 @@
+Bonjour,
+
+Rejoindre la réunion
+https://example.webex.com/example/j.php?MTID=m0123456789abcdef0123456789abcdef
+
+Numéro de la réunion (code d'accès) : 2741 123 4567
+Mot de passe de la réunion : Sx4Kp7mQ

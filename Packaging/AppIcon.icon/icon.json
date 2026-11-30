@@ -1,0 +1,110 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:0.35686,0.54902,1.00000,1.00000",
+          "srgb:0.54510,0.36078,0.96471,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "stop": {
+            "x": 1.0,
+            "y": 1.0
+          }
+        }
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.11765,0.17255,0.40000,1.00000",
+          "srgb:0.23137,0.12157,0.43137,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "stop": {
+            "x": 1.0,
+            "y": 1.0
+          }
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Progress",
+      "layers": [
+        {
+          "image-name": "04-progress.svg",
+          "name": "progress",
+          "glass": true
+        }
+      ],
+      "lighting": "individual",
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.15
+      }
+    },
+    {
+      "name": "Card",
+      "layers": [
+        {
+          "image-name": "03-content.svg",
+          "name": "content",
+          "glass": false
+        },
+        {
+          "image-name": "02-card.svg",
+          "name": "card",
+          "glass": true
+        }
+      ],
+      "lighting": "combined",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.05
+      }
+    },
+    {
+      "name": "Lines",
+      "layers": [
+        {
+          "image-name": "01-lines.svg",
+          "name": "lines",
+          "glass": false
+        }
+      ],
+      "lighting": "combined",
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "specular": false
+    }
+  ],
+  "supported-platforms": {
+    "circles": [
+      "watchOS"
+    ],
+    "squares": "shared"
+  }
+}

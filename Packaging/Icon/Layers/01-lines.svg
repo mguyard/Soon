@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Soon - layer 1 - background lines</title>
+<g transform="translate(512 512) scale(1.12) translate(-512 -512)">
+  <rect x="170" y="196" width="420" height="22" rx="11" fill="#F6F3FF" fill-opacity="0.22"/>
+  <rect x="170" y="240" width="300" height="22" rx="11" fill="#F6F3FF" fill-opacity="0.22"/>
+  <rect x="170" y="808" width="520" height="22" rx="11" fill="#F6F3FF" fill-opacity="0.22"/>
+  <rect x="170" y="852" width="360" height="22" rx="11" fill="#F6F3FF" fill-opacity="0.22"/>
+</g>
+</svg>

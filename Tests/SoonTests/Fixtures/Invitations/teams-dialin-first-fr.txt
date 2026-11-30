@@ -1,0 +1,14 @@
+Bonjour,
+
+Rejoindre par téléphone
++33 1 70 00 00 00,,987654321#   France, Paris
+tel:+33170000000,,987654321#
+ID de conférence téléphonique : 987 654 321#
+Trouver un numéro local : https://dialin.teams.microsoft.com/a1b2c3d4-e5f6-7890-abcd-ef0123456789?id=987654321
+
+Réunion Microsoft Teams
+Rejoindre la réunion : https://teams.microsoft.com/l/meetup-join/19%3ameeting_Y29taXRlLXNlY3UtZmFrZS0wMDAwLWZha2UwMDAwMDAwNA%40thread.v2/0?context=%7b%22Tid%22%3a%2299999999-8888-7777-6666-555555555555%22%2c%22Oid%22%3a%2244444444-3333-2222-1111-000000000000%22%7d
+ID de la réunion : 456 789 012 345
+Code secret : Zx8Cv1
+
+Pour les organisateurs : Options de réunion <https://teams.microsoft.com/meetingOptions/?organizerId=55555555-6666-7777-8888-999999999999&tenantId=00000000-1111-2222-3333-444444444444&threadId=19_meeting_NzQ5ZjFhYjItMGE3Ny00ZmJm@thread.v2&messageId=0&language=en-US>

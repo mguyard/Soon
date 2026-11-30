@@ -1,0 +1,12 @@
+.build/
+dist/
+.swiftpm/
+Package.resolved
+*.xcodeproj
+xcuserdata/
+.DS_Store
+__pycache__/
+Packaging/Local.xcconfig
+
+# Réglages Claude Code personnels (les réglages partagés sont dans .claude/settings.json)
+.claude/settings.local.json

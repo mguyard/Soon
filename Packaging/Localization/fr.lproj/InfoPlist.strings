@@ -1,0 +1,3 @@
+/* Textes de Info.plist */
+
+"NSCalendarsFullAccessUsageDescription" = "Affiche votre prochaine réunion dans la barre des menus, vous prévient avant son début et trouve son lien pour la rejoindre. Vos évènements restent sur ce Mac.";

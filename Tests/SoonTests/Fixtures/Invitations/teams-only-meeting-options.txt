@@ -1,0 +1,5 @@
+Hi,
+
+The join link will follow. In the meantime you can set the lobby here:
+Meeting options<https://teams.microsoft.com/meetingOptions/?organizerId=55555555-6666-7777-8888-999999999999&tenantId=00000000-1111-2222-3333-444444444444&threadId=19_meeting_NzQ5ZjFhYjItMGE3Ny00ZmJm@thread.v2&messageId=0&language=en-US>
+Learn more<https://aka.ms/JoinTeamsMeeting>

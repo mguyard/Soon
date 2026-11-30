@@ -1,0 +1,7 @@
+Need help? Go to https://help.webex.com/en-us/article/nqqmv6f/Join-a-Webex-meeting
+
+When it's time, join the Webex meeting here.
+https://example.webex.com/wbxmjs/joinservice/sites/example/meeting/download/abcdef0123456789abcdef0123456789?siteurl=example&MTID=mabcdef0123456789abcdef0123456789
+
+Meeting number (access code): 2650 987 6543
+Meeting password: Tr8Vb2nM
