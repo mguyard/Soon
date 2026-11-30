@@ -9,6 +9,7 @@ All notable changes to Soon. Versions follow [semantic versioning](https://semve
 - Alerts stack like notifications, one card per meeting, even for simultaneous meetings: an unanswered alert no longer delays the next one. An alert is always removed at the latest at the end of its meeting.
 - Show a Test Alert shows two alerts, a few seconds apart.
 - Calendars: real accounts first, alphabetically, then On My Mac, Subscribed Calendars and Other.
+- Settings › Calendars › Titles to exclude: a list with + and − instead of a single comma-separated field.
 
 ## 1.0.4 — 2026-11-30
 

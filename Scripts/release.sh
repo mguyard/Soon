@@ -51,6 +51,10 @@ security find-identity -v -p codesigning \
 [[ -f "$DMG" ]] || fail "$DMG n'a pas été créé."
 # Nom stable sur GitHub : le lien …/releases/latest/download/Soon.dmg du README
 # mène ainsi toujours à la dernière version.
+# Nouveautés de la version : sa section de CHANGELOG.md (« ## X.Y.Z — date »). GitHub ne liste
+# que les pull requests fusionnées ; les commits poussés directement sur main n'y figurent pas.
+CHANGES="$(awk -v v="$VERSION" 'index($0, "## " v " ") == 1 || $0 == "## " v {found=1; next} found && /^## / {exit} found' CHANGELOG.md | sed '/./,$!d')"
+[[ -n "$CHANGES" ]] || fail "CHANGELOG.md n'a pas de section « ## $VERSION » : ajoutez les nouveautés de la version."
 ASSET="dist/Soon.dmg"
 cp "$DMG" "$ASSET"
 SHA256="$(shasum -a 256 "$ASSET" | cut -d' ' -f1)"
@@ -60,6 +64,10 @@ step "Publication de la Release $TAG"
 NOTES="$(mktemp)"
 trap 'rm -f "$NOTES"' EXIT
 cat > "$NOTES" <<EOF
+## What's new
+
+$CHANGES
+
 ## Installation
 
 1. Download \`Soon.dmg\` below, open it and drag **Soon** onto the **Applications** folder.
