@@ -123,7 +123,6 @@
 "The new language applies after relaunching Soon." = "La nouvelle langue s'applique après avoir relancé Soon.";
 "System" = "Système";
 "Welcome tour" = "Présentation";
-"Calendar access and the main settings, in three pages." = "L'accès à Calendrier et les réglages essentiels, en trois pages.";
 "Show Again" = "Revoir";
 "Relaunch" = "Relancer";
 "Access to Calendar" = "Accès à Calendrier";
@@ -315,3 +314,4 @@
 "Remove %@" = "Retirer %@";
 "Now" = "Maintenant";
 "Second test meeting" = "Seconde réunion d’essai";
+"Calendar access and the main settings, one page per feature, with demos." = "L’accès à Calendrier et les réglages essentiels, une page par fonction, avec des démonstrations.";

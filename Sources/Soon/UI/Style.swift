@@ -139,9 +139,22 @@ struct OnboardingWallpaper: View {
 
     var body: some View {
         let still = reduceMotion || !animated
-        TimelineView(.animation(minimumInterval: 1.0 / 20, paused: still)) { context in
-            let t = still ? 0 : context.date.timeIntervalSinceReferenceDate
-            MeshGradient(width: 3, height: 3, points: points(at: t), colors: colors)
+        // Neuf halos radiaux (un par couleur) sur la couleur centrale, aux points d'un maillage 3 × 3 :
+        // le rendu d'un MeshGradient, sans son coût (Metal : environ 90 Mo de mémoire graphique,
+        // gardés après la fermeture de la fenêtre). Écart volontaire avec Recto.
+        GeometryReader { proxy in
+            TimelineView(.animation(minimumInterval: 1.0 / 12, paused: still)) { context in
+                let t = still ? 0 : context.date.timeIntervalSinceReferenceDate
+                let radius = max(proxy.size.width, proxy.size.height) * 0.62
+                ZStack {
+                    colors[4]
+                    ForEach(Array(points(at: t).enumerated()), id: \.offset) { index, point in
+                        RadialGradient(colors: [colors[index], colors[index].opacity(0)],
+                                       center: UnitPoint(x: CGFloat(point.x), y: CGFloat(point.y)),
+                                       startRadius: 0, endRadius: radius)
+                    }
+                }
+            }
         }
         .ignoresSafeArea()
         .accessibilityHidden(true)

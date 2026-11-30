@@ -22,7 +22,7 @@ Une modification visible par l'utilisateur (fonction, réglage, raccourci, autor
 
 **Homebrew.** Le cask vit dans [mguyard/homebrew-tap](https://github.com/mguyard/homebrew-tap) (`Casks/soon.rb`, à créer à la première Release). `release.sh` y reporte version et SHA-256.
 
-**Famille d'apps.** Soon reprend l'identité visuelle de Recto (`../Recto`) : barre latérale à tuiles colorées, `TilePalette`, fond en dégradé, groupes en verre, présentation (`UI/Style.swift` est une copie de `OnboardingStyle.swift` de Recto). En cas de doute sur une convention, faire comme Recto.
+**Famille d'apps.** Soon reprend l'identité visuelle de Recto (`../Recto`) : barre latérale à tuiles colorées, `TilePalette`, fond en dégradé, groupes en verre, présentation (`UI/Style.swift` est une copie de `OnboardingStyle.swift` de Recto, sauf `OnboardingWallpaper` : neuf dégradés radiaux au lieu d'un `MeshGradient`, qui coûtait environ 90 Mo de mémoire graphique, gardés après la fermeture de la fenêtre). En cas de doute sur une convention, faire comme Recto.
 
 ## Priorité des règles ECC
 

@@ -6,6 +6,13 @@ All notable changes to Soon. Versions follow [semantic versioning](https://semve
 - 🐞 **Bug fixes** (`fix` commits)
 - 🔧 **Maintenance** (tooling, documentation)
 
+## Unreleased
+
+### 🐞 Bug fixes
+
+- Memory: Settings and the welcome tour used about 90 MB of graphics memory for their background, kept after closing them. The background is now drawn without Metal: about 30 MB with a window open, instead of 120 MB.
+- Settings › General: the welcome tour is no longer described as three pages.
+
 ## 1.1.0 — 2026-11-30
 
 ### ✨ New features

@@ -30,7 +30,7 @@ struct GeneralPane: View {
                 .labelsHidden().fixedSize()
             }
             OnboardingRow(tile: rowTile("play.rectangle.fill", TilePalette.indigo), title: L10n.t("Welcome tour"),
-                          detail: L10n.t("Calendar access and the main settings, in three pages."), divider: false) {
+                          detail: L10n.t("Calendar access and the main settings, one page per feature, with demos."), divider: false) {
                 Button(L10n.t("Show Again")) { AppController.shared.openOnboarding() }.buttonStyle(.glass)
             }
         }
