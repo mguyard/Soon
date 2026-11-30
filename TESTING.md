@@ -41,10 +41,14 @@ Tip: **Settings › Alerts › Show a Test Alert** shows the alert at any time. 
 - [ ] **Typing is never interrupted**: while typing in another app when the alert appears, keystrokes (including ↩) keep going to that app.
 - [ ] **Keyboard after a click**: click the card, then **↩** joins, **Esc** dismisses, **⌘S** snoozes (default delay), and the alert comes back after the delay.
 - [ ] **First click**: the ×, **Snooze** and **Join** buttons react to the first click, without activating Soon first.
-- [ ] **Snooze limit**: snoozing is no longer offered 5 minutes after the start; without an answer, the alert closes 5 minutes after the start.
-- [ ] **Same time**: two meetings starting at the same time show in one alert, each with its **Join** button.
+- [ ] **After the start**: **Now** during the first minute, then the header becomes **Started 1:00 ago** in orange and keeps counting.
+- [ ] **Removal and snooze limit** (Settings › Alerts › Remove the alert): with 5 min, snoozing is no longer offered 5 minutes after the start and the alert is removed then; with 10 min, at 10 minutes; with **Never**, it stays until you answer, and snoozing is offered until the end of the meeting.
+- [ ] **Same time**: two meetings starting at the same time show two cards, stacked, each with its **Join** button.
+- [ ] **Stack**: leave an alert unanswered; the next meeting's alert shows below it on time. Dismiss the top one: the other moves up. `--test-alerts` (Debug) simulates a started meeting and two simultaneous ones.
+- [ ] **End of the meeting**: with **Remove the alert** at 30 min or **Never**, the alert of a 25-minute meeting goes away at its end.
+- [ ] **Test alert**: **Show a Test Alert** shows a card, then a second one 4 seconds later, below it.
 - [ ] **Never twice**: a dismissed alert doesn't come back for that meeting.
-- [ ] **Sleep and wake**: put the Mac to sleep before the alert time, wake it up less than 5 minutes after the start: the alert shows. More than 5 minutes after: it doesn't.
+- [ ] **Sleep and wake**: put the Mac to sleep before the alert time, wake it up less than 5 minutes after the start: the alert shows. More than 5 minutes after: it doesn't (with **Never**: it shows until the end of the meeting).
 - [ ] **Screen sharing**: with **Hide the alert from screen sharing** on, share the whole screen in Teams, Zoom and Google Meet, and record it with QuickTime: note, for each, whether participants see the alert. Off: they see it.
 - [ ] **VoiceOver**: the alert is announced when it appears, and VoiceOver reads the title, the time and the buttons.
 - [ ] **Reduce motion** (Accessibility › Display): the alert appears without sliding or fading.

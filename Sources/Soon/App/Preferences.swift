@@ -63,6 +63,7 @@ final class Preferences: ObservableObject {
         static let alertsEnabled = "alertsEnabled", alertLead = "alertLeadMinutes", snooze = "snoozeMinutes"
         static let alertScreens = "alertScreens", alertSound = "alertSound", alertOnlyVideo = "alertOnlyWithVideoLink"
         static let alertDisabledCalendars = "alertDisabledCalendarIDs", alertHidden = "alertHiddenFromScreenSharing"
+        static let alertRemoval = "alertRemovalMinutes"
         static let focusEnabled = "focusEnabled", focusStart = "focusStartShortcut", focusEnd = "focusEndShortcut"
         static let focusOnlyVideo = "focusOnlyWithVideoLink"
         static let aiLinks = "aiLinksEnabled", showSummary = "showSummary", naturalSummary = "naturalSummary"
@@ -107,6 +108,8 @@ final class Preferences: ObservableObject {
     @Published var alertSound: Bool { didSet { defaults.set(alertSound, forKey: Key.alertSound) } }
     @Published var alertOnlyWithVideoLink: Bool { didSet { defaults.set(alertOnlyWithVideoLink, forKey: Key.alertOnlyVideo) } }
     @Published var alertDisabledCalendarIDs: Set<String> { didSet { defaults.set(alertDisabledCalendarIDs.sorted(), forKey: Key.alertDisabledCalendars) } }
+    /// Retrait automatique de l'alerte, en minutes après le début ; 0 : jamais.
+    @Published var alertRemovalMinutes: Int { didSet { defaults.set(alertRemovalMinutes, forKey: Key.alertRemoval) } }
     /// Alerte invisible dans les partages et enregistrements d'écran.
     @Published var alertHiddenFromScreenSharing: Bool { didSet { defaults.set(alertHiddenFromScreenSharing, forKey: Key.alertHidden) } }
 
@@ -147,6 +150,8 @@ final class Preferences: ObservableObject {
 
     static let lookaheadChoices = [1, 2, 3, 4, 6, 8, 12, 18, 24]
     static let titleLengthRange = 10...40
+    /// Retrait de l'alerte après le début, en minutes ; 0 : jamais.
+    static let alertRemovalChoices = [1, 2, 5, 10, 15, 30, 0]
     static let slotDurationChoices = [15, 30, 45, 60, 90, 120]
     static let slotBufferChoices = [0, 5, 10, 15, 30]
     static let slotNoticeChoices = [0, 60, 120, 240, 1440]
@@ -161,7 +166,7 @@ final class Preferences: ObservableObject {
             Key.hideFree: true, Key.hideWithoutAttendees: false, Key.hideWithoutVideoLink: false, Key.excludedKeywords: "",
             Key.openInNativeApp: true, Key.browser: "",
             Key.alertsEnabled: true, Key.alertLead: 1, Key.snooze: 2, Key.alertScreens: AlertScreens.all.rawValue,
-            Key.alertSound: true, Key.alertOnlyVideo: false, Key.alertHidden: true,
+            Key.alertSound: true, Key.alertOnlyVideo: false, Key.alertHidden: true, Key.alertRemoval: 5,
             Key.focusEnabled: false, Key.focusStart: "", Key.focusEnd: "", Key.focusOnlyVideo: true,
             Key.aiLinks: true, Key.showSummary: true, Key.naturalSummary: false,
             Key.workStart: 9 * 60, Key.workEnd: 18 * 60, Key.workdays: [2, 3, 4, 5, 6],
@@ -195,6 +200,7 @@ final class Preferences: ObservableObject {
         alertOnlyWithVideoLink = defaults.bool(forKey: Key.alertOnlyVideo)
         alertDisabledCalendarIDs = Set(defaults.stringArray(forKey: Key.alertDisabledCalendars) ?? [])
         alertHiddenFromScreenSharing = defaults.bool(forKey: Key.alertHidden)
+        alertRemovalMinutes = Self.alertRemovalChoices.contains(defaults.integer(forKey: Key.alertRemoval)) ? defaults.integer(forKey: Key.alertRemoval) : 5
         focusEnabled = defaults.bool(forKey: Key.focusEnabled)
         focusStartShortcut = defaults.string(forKey: Key.focusStart) ?? ""
         focusEndShortcut = defaults.string(forKey: Key.focusEnd) ?? ""
@@ -245,7 +251,8 @@ final class Preferences: ObservableObject {
 
     var alertSettings: AlertSettings {
         AlertSettings(enabled: alertsEnabled, leadTime: TimeInterval(alertLeadMinutes * 60),
-                      disabledCalendarIDs: alertDisabledCalendarIDs, onlyWithVideoLink: alertOnlyWithVideoLink)
+                      disabledCalendarIDs: alertDisabledCalendarIDs, onlyWithVideoLink: alertOnlyWithVideoLink,
+                      removalDelay: alertRemovalMinutes == 0 ? nil : TimeInterval(alertRemovalMinutes * 60))
     }
 
     var focusSettings: FocusSettings {

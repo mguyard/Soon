@@ -1,6 +1,10 @@
 /* English (source language). Keys are the English texts. */
 
 "Test meeting" = "Test meeting";
+"Second test meeting" = "Second test meeting";
+"Security steering committee" = "Security steering committee";
+"Weekly team sync" = "Weekly team sync";
+"Customer workshop" = "Customer workshop";
 "Shortcut “%@”: %@" = "Shortcut “%@”: %@";
 "No meeting to join" = "No meeting to join";
 "No available slot in the next two weeks" = "No available slot in the next two weeks";
@@ -71,9 +75,10 @@
 "Calendar: %@ (%@)" = "Calendar: %@ (%@)";
 "Meeting starting soon: %@" = "Meeting starting soon: %@";
 "Starting soon" = "Starting soon";
-"Dismiss" = "Dismiss";
+"Started %@ ago" = "Started %@ ago";
 "Now" = "Now";
 "Starts in %@" = "Starts in %@";
+"Dismiss" = "Dismiss";
 "No video link" = "No video link";
 "1 attendee" = "1 attendee";
 "%lld attendees" = "%lld attendees";
@@ -81,7 +86,6 @@
 "Join %@" = "Join %@";
 "Snooze %lld min" = "Snooze %lld min";
 "Replay" = "Replay";
-"Weekly team sync" = "Weekly team sync";
 "Opening in Microsoft Teams…" = "Opening in Microsoft Teams…";
 "Click the icon" = "Click the icon";
 "Copy a slot" = "Copy a slot";
@@ -95,8 +99,6 @@
 "An alert just before it starts, even in full screen." = "An alert just before it starts, even in full screen.";
 "Your next free slots, copied in one click." = "Your next free slots, copied in one click.";
 "No account, no server: everything stays on this Mac." = "No account, no server: everything stays on this Mac.";
-"Customer workshop" = "Customer workshop";
-"Security steering committee" = "Security steering committee";
 "Read your calendars" = "Read your calendars";
 "Soon reads the events of the accounts set up in Calendar (Exchange, iCloud, Google…) to find your next meeting and its link." = "Soon reads the events of the accounts set up in Calendar (Exchange, iCloud, Google…) to find your next meeting and its link.";
 "Nothing leaves this Mac. Soon never changes your events." = "Nothing leaves this Mac. Soon never changes your events.";
@@ -198,10 +200,18 @@
 "Events without attendees" = "Events without attendees";
 "Solo blocks and focus time." = "Solo blocks and focus time.";
 "Events without a video link" = "Events without a video link";
+"An event whose title contains one of these words is hidden. Case and accents don't matter. Hidden events are ignored everywhere: menu bar, agenda, alerts, Focus and shortcut." = "An event whose title contains one of these words is hidden. Case and accents don't matter. Hidden events are ignored everywhere: menu bar, agenda, alerts, Focus and shortcut.";
 "Titles to exclude" = "Titles to exclude";
-"Lunch, Focus, OOO" = "Lunch, Focus, OOO";
-"Separate words with commas. Case and accents don't matter. Hidden events are ignored everywhere: menu bar, agenda, alerts, Focus and shortcut." = "Separate words with commas. Case and accents don't matter. Hidden events are ignored everywhere: menu bar, agenda, alerts, Focus and shortcut.";
-"A notification-style card in the top-right corner, above every app, even in full screen. It stays until you answer." = "A notification-style card in the top-right corner, above every app, even in full screen. It stays until you answer.";
+"Remove" = "Remove";
+"Remove %@" = "Remove %@";
+"Add a word, such as Lunch" = "Add a word, such as Lunch";
+"Add a title to exclude" = "Add a title to exclude";
+"Add" = "Add";
+"A notification-style card in the top-right corner, above every app, even in full screen." = "A notification-style card in the top-right corner, above every app, even in full screen.";
+"Remove the alert" = "Remove the alert";
+"Without an answer. Until then, it can be snoozed and shows after the Mac wakes up." = "Without an answer. Until then, it can be snoozed and shows after the Mac wakes up.";
+"Never" = "Never";
+"%lld min after the start" = "%lld min after the start";
 "Snooze by default" = "Snooze by default";
 "Screens" = "Screens";
 "All screens" = "All screens";

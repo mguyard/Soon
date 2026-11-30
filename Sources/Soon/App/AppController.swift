@@ -27,7 +27,8 @@ final class AppController: ObservableObject {
     private var minuteTimer: Timer?
     private var eventTimer: Timer?
     private var alertMemory = AlertMemory()
-    private var alertWindow: AlertWindowController?
+    /// Alertes affichées, empilées en haut à droite.
+    private let alertStack = AlertStack()
     private var focusTask: Task<Void, Never>?
     private var refreshScheduled = false
     private var lastAccess: CalendarService.Access?
@@ -200,60 +201,99 @@ final class AppController: ObservableObject {
 
     // MARK: - Alertes
 
+    /// Chaque alerte due a sa carte, même si d'autres sont déjà affichées : une alerte laissée
+    /// sans réponse ne retarde jamais celle de la réunion suivante.
     private func evaluateAlerts(now: Date) {
-        alertMemory = alertMemory.pruning(at: now)
-        guard alertWindow == nil,
-              let group = AlertPlanner.dueGroup(meetings: filtered, settings: preferences.alertSettings, memory: alertMemory, now: now)
-        else { return }
-        alertMemory = alertMemory.markingShown(group)
-        showAlert(group)
+        alertMemory = alertMemory.pruning(at: now, retention: AlertPlanner.retention(for: preferences.alertSettings))
+        while let group = AlertPlanner.dueGroup(meetings: filtered, settings: preferences.alertSettings, memory: alertMemory, now: now) {
+            alertMemory = alertMemory.markingShown(group)
+            showAlert(group)
+        }
+    }
+
+    /// Référence faible vers une carte, pour ses propres actions (sans cycle de rétention).
+    private final class CardReference {
+        weak var card: AlertWindowController?
     }
 
     private func showAlert(_ group: AlertGroup) {
-        let controller = AlertWindowController(group: group, actions: AlertActions(
+        let reference = CardReference()
+        let card = AlertWindowController(group: group, actions: AlertActions(
             join: { [weak self] meeting in
-                self?.closeAlert()
+                self?.closeAlert(reference.card)
                 MeetingJoiner.join(meeting)
             },
             snooze: { [weak self] minutes in
                 guard let self else { return }
-                if let date = AlertPlanner.snoozeDate(for: group, minutes: minutes, now: Date()) {
+                if let date = AlertPlanner.snoozeDate(for: group, minutes: minutes, now: Date(), settings: self.preferences.alertSettings) {
                     self.alertMemory = self.alertMemory.snoozing(group, until: date)
                 }
-                self.closeAlert()
+                self.closeAlert(reference.card)
             },
-            dismiss: { [weak self] in self?.closeAlert() }
+            dismiss: { [weak self] in self?.closeAlert(reference.card) }
         ))
-        alertWindow = controller
-        controller.show()
+        reference.card = card
+        alertStack.show(card)
     }
 
-    private func closeAlert() {
-        alertWindow?.close()
-        alertWindow = nil
+    private func closeAlert(_ card: AlertWindowController?) {
+        if let card { alertStack.close(card) }
         recompute()
     }
 
-    /// Alerte d'essai (Réglages › Alertes, présentation) : toujours une réunion fictive, jamais
-    /// une vraie (pas de titre réel affiché, ni de vraie réunion rejointe par erreur).
+    /// Alerte d'essai (Réglages › Alertes, présentation) : toujours des réunions fictives, jamais
+    /// de vraies (pas de titre réel affiché, ni de vraie réunion rejointe par erreur). Deux cartes,
+    /// la seconde quelques secondes après, pour montrer comment elles s'empilent.
     func showTestAlert() {
-        guard alertWindow == nil else { return }
         let now = Date()
-        let sample = Meeting(
-            id: "test-\(now.timeIntervalSince1970)", eventIdentifier: nil, title: L10n.t("Test meeting"),
-            start: now.addingTimeInterval(60), end: now.addingTimeInterval(31 * 60), isAllDay: false,
-            calendarID: "", calendarTitle: "", calendarColor: RGBColor(red: 0.31, green: 0.48, blue: 0.94),
-            participationStatus: .accepted, attendeeCount: 4, availability: .busy, url: nil, location: nil,
-            notes: nil, lastModified: nil,
-            link: MeetingLink(provider: .teams, webURL: URL(string: "https://teams.microsoft.com/")!, source: .notes))
-        let preview = AlertGroup(start: sample.start, meetings: [sample])
-        let controller = AlertWindowController(group: preview, actions: AlertActions(
-            join: { [weak self] _ in self?.closeAlert() },
-            snooze: { [weak self] _ in self?.closeAlert() },
-            dismiss: { [weak self] in self?.closeAlert() }
+        showSampleCard([Self.sampleMeeting(L10n.t("Test meeting"), start: now.addingTimeInterval(60), minutes: 30, provider: .teams)])
+        testAlertTask?.cancel()
+        testAlertTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(Self.testAlertInterval))
+            guard !Task.isCancelled else { return }
+            self?.showSampleCard([Self.sampleMeeting(L10n.t("Second test meeting"), start: Date().addingTimeInterval(90), minutes: 45,
+                                                     provider: .zoom, color: RGBColor(red: 0.95, green: 0.55, blue: 0.2))])
+        }
+    }
+
+    /// Intervalle entre les deux cartes de l'alerte d'essai.
+    static let testAlertInterval: Double = 4
+    private var testAlertTask: Task<Void, Never>?
+
+    #if DEBUG
+    /// Simulation (développement) : une réunion commencée il y a 2 min et laissée sans réponse,
+    /// puis deux réunions qui commencent dans une minute, chacune sa carte.
+    func showSimulatedAlerts() {
+        let now = Date()
+        showSampleCard([Self.sampleMeeting(L10n.t("Security steering committee"), start: now.addingTimeInterval(-125), minutes: 30,
+                                           provider: .teams, color: RGBColor(red: 0.3, green: 0.75, blue: 0.45))])
+        showSampleCard([Self.sampleMeeting(L10n.t("Weekly team sync"), start: now.addingTimeInterval(60), minutes: 30, provider: .teams)])
+        showSampleCard([Self.sampleMeeting(L10n.t("Customer workshop"), start: now.addingTimeInterval(60), minutes: 45, provider: .zoom,
+                                           color: RGBColor(red: 0.95, green: 0.55, blue: 0.2))])
+    }
+    #endif
+
+    /// Carte d'exemple : ses boutons la ferment, sans rien ouvrir.
+    private func showSampleCard(_ meetings: [Meeting]) {
+        guard let start = meetings.first?.start else { return }
+        let reference = CardReference()
+        let card = AlertWindowController(group: AlertGroup(start: start, meetings: meetings), actions: AlertActions(
+            join: { [weak self] _ in self?.closeAlert(reference.card) },
+            snooze: { [weak self] _ in self?.closeAlert(reference.card) },
+            dismiss: { [weak self] in self?.closeAlert(reference.card) }
         ))
-        alertWindow = controller
-        controller.show()
+        reference.card = card
+        alertStack.show(card)
+    }
+
+    private static func sampleMeeting(_ title: String, start: Date, minutes: Int, provider: MeetingProvider,
+                                      color: RGBColor = RGBColor(red: 0.31, green: 0.48, blue: 0.94)) -> Meeting {
+        Meeting(id: "sample-\(title)-\(start.timeIntervalSince1970)", eventIdentifier: nil, title: title,
+                start: start, end: start.addingTimeInterval(TimeInterval(minutes * 60)), isAllDay: false,
+                calendarID: "", calendarTitle: "", calendarColor: color, participationStatus: .accepted,
+                attendeeCount: 4, availability: .busy, url: nil, location: nil, notes: nil, lastModified: nil,
+                link: MeetingLink(provider: provider, webURL: URL(string: provider == .zoom ? "https://zoom.us/" : "https://teams.microsoft.com/")!,
+                                  source: .notes))
     }
 
     // MARK: - Concentration

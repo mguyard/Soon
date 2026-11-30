@@ -28,9 +28,12 @@ private final class FirstClickHostingView<Content: View>: NSHostingView<Content>
 final class AlertWindowController {
     let group: AlertGroup
     private let actions: AlertActions
-    private var panels: [NSPanel] = []
+    /// Un panneau par écran, avec l'écran où il se place.
+    private var panels: [(panel: NSPanel, screen: NSScreen)] = []
     private var autoClose: Task<Void, Never>?
     private var closed = false
+    /// Hauteur du panneau, marges transparentes comprises (empilement des cartes).
+    private(set) var height: CGFloat = 0
 
     /// Glissement depuis la droite à l'apparition, comme les notifications.
     static let slideDistance: CGFloat = 40
@@ -40,9 +43,17 @@ final class AlertWindowController {
         self.actions = actions
     }
 
-    func show(preferences: Preferences = .shared) {
+    /// Position d'un panneau : en haut à droite de l'écran, sous les cartes déjà affichées.
+    private func frame(on screen: NSScreen, size: NSSize, topOffset: CGFloat) -> NSRect {
+        let visible = screen.visibleFrame
+        return NSRect(origin: NSPoint(x: visible.maxX - size.width, y: visible.maxY - size.height - topOffset), size: size)
+    }
+
+    /// `topOffset` : place occupée par les cartes au-dessus (`AlertStack`).
+    func show(preferences: Preferences = .shared, topOffset: CGFloat = 0) {
         let screens = preferences.alertScreens == .all ? NSScreen.screens : [NSScreen.main].compactMap { $0 }
-        let canSnooze = AlertPlanner.snoozeDate(for: group, minutes: AlertPlanner.snoozeChoices[0], now: Date()) != nil
+        let canSnooze = AlertPlanner.snoozeDate(for: group, minutes: AlertPlanner.snoozeChoices[0], now: Date(),
+                                                settings: preferences.alertSettings) != nil
         let model = AlertModel(group: group, canSnooze: canSnooze, snoozeMinutes: preferences.snoozeMinutes)
         let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
 
@@ -50,8 +61,8 @@ final class AlertWindowController {
             let host = FirstClickHostingView(rootView: AlertView(model: model, actions: wrappedActions()))
             host.layoutSubtreeIfNeeded()
             let size = host.fittingSize
-            let visible = screen.visibleFrame
-            let origin = NSPoint(x: visible.maxX - size.width, y: visible.maxY - size.height)
+            height = size.height
+            let origin = frame(on: screen, size: size, topOffset: topOffset).origin
 
             let panel = AlertPanel(contentRect: NSRect(origin: origin, size: size), styleMask: [.borderless, .nonactivatingPanel],
                                    backing: .buffered, defer: false)
@@ -84,14 +95,15 @@ final class AlertWindowController {
                     panel.animator().alphaValue = 1
                 }
             }
-            panels.append(panel)
+            panels.append((panel, screen))
         }
         if preferences.alertSound { NSSound.beep() }
         announce()
         Log.alert.info("Alerte affichée (\(self.group.meetings.count) réunion(s))")
 
-        // Sans réponse, l'alerte se retire 5 min après le début.
-        let limit = group.start.addingTimeInterval(AlertPlanner.lateWindow)
+        // Sans réponse, l'alerte se retire après le délai choisi (5 min par défaut), et toujours au
+        // plus tard à la fin de la réunion.
+        let limit = AlertPlanner.removalDate(for: group, settings: preferences.alertSettings)
         autoClose = Task { @MainActor [weak self] in
             try? await Task.sleep(for: .seconds(max(1, limit.timeIntervalSinceNow)))
             guard !Task.isCancelled else { return }
@@ -103,7 +115,7 @@ final class AlertWindowController {
         guard !closed else { return }
         closed = true
         autoClose?.cancel()
-        let closing = panels
+        let closing = panels.map(\.panel)
         panels.removeAll()
         let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         guard !reduceMotion else {
@@ -116,6 +128,23 @@ final class AlertWindowController {
         }, completionHandler: {
             Task { @MainActor in closing.forEach { $0.orderOut(nil); $0.contentView = nil } }
         })
+    }
+
+    /// Remonte la carte quand une carte au-dessus part.
+    func move(topOffset: CGFloat) {
+        let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+        for (panel, screen) in panels {
+            let target = frame(on: screen, size: panel.frame.size, topOffset: topOffset)
+            if reduceMotion {
+                panel.setFrame(target, display: true)
+            } else {
+                NSAnimationContext.runAnimationGroup { context in
+                    context.duration = 0.25
+                    context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+                    panel.animator().setFrame(target, display: true)
+                }
+            }
+        }
     }
 
     /// Une action ferme d'abord l'alerte (une seule fois, même avec plusieurs écrans).
@@ -131,9 +160,35 @@ final class AlertWindowController {
     private func announce() {
         let titles = ListFormatter.localizedString(byJoining: group.meetings.map(\.displayTitle))
         let message = L10n.f("Meeting starting soon: %@", titles)
-        guard let element = panels.first else { return }
+        guard let element = panels.first?.panel else { return }
         NSAccessibility.post(element: element, notification: .announcementRequested,
                              userInfo: [.announcement: message, .priority: NSAccessibilityPriorityLevel.high.rawValue])
+    }
+}
+
+/// Cartes d'alerte empilées, comme les notifications : la plus ancienne en haut, chacune avec ses
+/// boutons et son propre retrait ; quand une carte part, les suivantes remontent.
+@MainActor
+final class AlertStack {
+    private(set) var cards: [AlertWindowController] = []
+
+    /// Les marges transparentes de deux cartes voisines se chevauchent : un seul écart entre elles.
+    private func offset(before index: Int) -> CGFloat {
+        cards.prefix(index).reduce(0) { $0 + $1.height - AlertView.margin }
+    }
+
+    func show(_ card: AlertWindowController) {
+        card.show(topOffset: offset(before: cards.count))
+        cards.append(card)
+    }
+
+    func close(_ card: AlertWindowController) {
+        guard let index = cards.firstIndex(where: { $0 === card }) else { return }
+        cards.remove(at: index)
+        card.close()
+        for (position, remaining) in cards.enumerated() where position >= index {
+            remaining.move(topOffset: offset(before: position))
+        }
     }
 }
 
@@ -180,17 +235,51 @@ struct AlertView: View {
         .accessibilityLabel(L10n.t("Starting soon"))
     }
 
+    /// En-tête et décompte à la seconde (seulement dans cette fenêtre). Après l'heure de début :
+    /// « Maintenant » pendant la première minute, puis « Commencée depuis 1:00 », en orange, jusqu'au
+    /// retrait de l'alerte.
     private var header: some View {
-        HStack(spacing: 8) {
-            Image(nsImage: StatusItemController.appIcon)
-                .resizable().frame(width: 20, height: 20)
-                .accessibilityHidden(true)
-            Text(L10n.t("Starting soon"))
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
-            Spacer()
-            countdown
-            // Ignorer : croix de l'en-tête, comme une notification (Échap une fois l'alerte cliquée).
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let remaining = Int(model.group.start.timeIntervalSince(context.date).rounded(.up))
+            let elapsed = max(0, Int(context.date.timeIntervalSince(model.group.start)))
+            // « Maintenant » pendant la première minute, puis « Commencée depuis 1:00 ».
+            let late = remaining <= 0 && elapsed >= Self.lateThreshold
+            HStack(spacing: 8) {
+                Image(nsImage: StatusItemController.appIcon)
+                    .resizable().frame(width: 20, height: 20)
+                    .accessibilityHidden(true)
+                if late {
+                    Text(L10n.f("Started %@ ago", Self.clock(elapsed)))
+                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(.orange)
+                        .contentTransition(.numericText())
+                        .accessibilityLabel(L10n.f("Started %@ ago", formatter.spoken(minutes: max(1, elapsed / 60))))
+                } else {
+                    Text(L10n.t("Starting soon"))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                if !late { countdown(remaining) }
+                dismissButton
+            }
+        }
+    }
+
+    /// Décompte, puis « Maintenant » à l'heure de début.
+    private func countdown(_ remaining: Int) -> some View {
+        Text(remaining > 0 ? Self.clock(remaining) : L10n.t("Now"))
+            .font(.system(size: 17, weight: .semibold, design: .rounded).monospacedDigit())
+            .contentTransition(.numericText())
+            .accessibilityLabel(remaining > 0 ? L10n.f("Starts in %@", formatter.spoken(minutes: max(1, remaining / 60))) : L10n.t("Now"))
+    }
+
+    /// Temps écoulé après le début à partir duquel l'alerte affiche « Commencée depuis ».
+    static let lateThreshold = 60
+
+    /// Ignorer : croix de l'en-tête, comme une notification (Échap une fois l'alerte cliquée).
+    private var dismissButton: some View {
+        Group {
             Button {
                 actions.dismiss()
             } label: {
@@ -205,17 +294,6 @@ struct AlertView: View {
             .keyboardShortcut(isPreview ? nil : .cancelAction)
             .help(L10n.t("Dismiss"))
             .accessibilityLabel(L10n.t("Dismiss"))
-        }
-    }
-
-    /// Décompte à la seconde, seulement dans cette fenêtre.
-    private var countdown: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { context in
-            let seconds = Int(model.group.start.timeIntervalSince(context.date).rounded(.up))
-            Text(seconds > 0 ? Self.clock(seconds) : L10n.t("Now"))
-                .font(.system(size: 17, weight: .semibold, design: .rounded).monospacedDigit())
-                .contentTransition(.numericText())
-                .accessibilityLabel(seconds > 0 ? L10n.f("Starts in %@", formatter.spoken(minutes: max(1, seconds / 60))) : L10n.t("Now"))
         }
     }
 

@@ -8,6 +8,9 @@ struct CalendarInfo: Identifiable, Hashable, Sendable {
     let color: RGBColor
     let accountID: String
     let accountTitle: String
+    /// Rang du compte dans la liste : les vrais comptes (iCloud, Exchange, Google…) d'abord,
+    /// puis Sur mon Mac, Calendriers abonnés et Autres.
+    var accountRank = 0
 }
 
 /// Accès à Calendrier (EventKit). Seul endroit où apparaissent les types EventKit :
@@ -61,15 +64,18 @@ final class CalendarService {
 
     // MARK: - Calendriers
 
-    /// Calendriers groupés par compte, comptes puis calendriers dans l'ordre alphabétique
-    /// (sans tenir compte des majuscules : « iCloud » entre « Exchange » et « Sur mon Mac »).
+    /// Calendriers groupés par compte : les vrais comptes dans l'ordre alphabétique (sans tenir
+    /// compte des majuscules, « iCloud » à sa place), puis Sur mon Mac, Calendriers abonnés et
+    /// Autres ; les calendriers de chaque compte dans l'ordre alphabétique.
     func calendars() -> [CalendarInfo] {
         guard access == .granted else { return [] }
         return store.calendars(for: .event).map { calendar in
             CalendarInfo(id: calendar.calendarIdentifier, title: calendar.title, color: Self.color(calendar.cgColor),
-                         accountID: calendar.source?.sourceIdentifier ?? "", accountTitle: Self.accountTitle(of: calendar.source))
+                         accountID: calendar.source?.sourceIdentifier ?? "", accountTitle: Self.accountTitle(of: calendar.source),
+                         accountRank: Self.accountRank(of: calendar.source))
         }
         .sorted { lhs, rhs in
+            guard lhs.accountRank == rhs.accountRank else { return lhs.accountRank < rhs.accountRank }
             let account = lhs.accountTitle.localizedStandardCompare(rhs.accountTitle)
             guard account == .orderedSame else { return account == .orderedAscending }
             return lhs.title.localizedStandardCompare(rhs.title) == .orderedAscending
@@ -79,6 +85,22 @@ final class CalendarService {
     /// Nom du compte affiché. EventKit donne des noms génériques en anglais (« Other »,
     /// « Subscribed Calendars », « On My Mac ») : ils sont traduits ; les autres (iCloud, le nom
     /// d'un compte Exchange ou Google) restent tels quels.
+    static func accountRank(of source: EKSource?) -> Int {
+        guard let source else { return 3 }
+        switch source.sourceType {
+        case .local: return 1
+        case .subscribed: return 2
+        case .birthdays: return 3
+        default:
+            switch source.title {
+            case "", "Other": return 3
+            case "Subscribed Calendars": return 2
+            case "On My Mac": return 1
+            default: return 0
+            }
+        }
+    }
+
     static func accountTitle(of source: EKSource?) -> String {
         guard let source else { return L10n.t("Other") }
         switch source.sourceType {

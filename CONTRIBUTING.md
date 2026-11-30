@@ -100,7 +100,7 @@ Tinted glass (`.glassEffect(.regular.tint(…))`) doesn't render offscreen: thes
 
 **Permissions and the terminal.** When an app is launched from a terminal (even through `open`), macOS may attribute its permissions to the terminal app: Soon Dev then reads Calendar with the terminal's access and doesn't appear in System Settings › Privacy & Security › Calendars. To test permissions as a user would get them (first request, refusal, "Soon Dev" in the list), launch Soon Dev from Xcode or the Finder.
 
-Offscreen, the welcome tour demos show their final state. To watch them run, open the tour directly on a page (Debug build only): `open -n "<path to>/Soon Dev.app" --args --onboarding 6`. `--test-alert` shows the test alert at launch. `--no-dev-badge` removes the hammer from the menu bar icon, for screenshots. `--retina-screen` opens the welcome tour on a Retina display, for sharp screenshots.
+Offscreen, the welcome tour demos show their final state. To watch them run, open the tour directly on a page (Debug build only): `open -n "<path to>/Soon Dev.app" --args --onboarding 6`. `--test-alert` shows the test alert at launch, `--test-alerts` a stack of three (a started meeting and two simultaneous ones). `--no-dev-badge` removes the hammer from the menu bar icon, for screenshots. `--retina-screen` opens the welcome tour on a Retina display, for sharp screenshots. `--settings calendars` opens Settings on a section (`general`, `menuBar`, `calendars`, `availability`, `join`, `alerts`, `focus`, `intelligence`, `about`).
 
 `--test-alert` shows a test alert right after launch, to check the window, its level and screen sharing.
 

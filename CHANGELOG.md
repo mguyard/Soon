@@ -2,6 +2,14 @@
 
 All notable changes to Soon. Versions follow [semantic versioning](https://semver.org). Release notes on GitHub list every merged pull request.
 
+## Unreleased
+
+- Alert: **Now** during the first minute after the start, then the header shows **Started 1:00 ago** in orange, counting.
+- Settings › Alerts › Remove the alert: 1 to 30 minutes after the start (5 by default), or never. The same delay limits snoozing and the catch-up after sleep.
+- Alerts stack like notifications, one card per meeting, even for simultaneous meetings: an unanswered alert no longer delays the next one. An alert is always removed at the latest at the end of its meeting.
+- Show a Test Alert shows two alerts, a few seconds apart.
+- Calendars: real accounts first, alphabetically, then On My Mac, Subscribed Calendars and Other.
+
 ## 1.0.4 — 2026-11-30
 
 - Agenda menu: hovering a meeting shows its calendar and account instead of repeating the title (the full title only when it is truncated).

@@ -57,7 +57,7 @@ struct SchedulerTests {
     }
 }
 
-@Suite("Alertes plein écran")
+@Suite("Alertes")
 struct AlertPlannerTests {
     let settings = AlertSettings()
     let meeting = Fixture.meeting("Comité", "2026-12-01 14:30", "2026-12-01 15:00")
@@ -96,6 +96,50 @@ struct AlertPlannerTests {
         #expect(AlertPlanner.snoozeDate(for: group, minutes: 1, now: Fixture.date("2026-12-01 14:35")) == nil)
     }
 
+    @Test("Retrait réglé à 10 min : rattrapage et report jusqu'au début + 10 min")
+    func removalTenMinutes() {
+        var tenMinutes = settings
+        tenMinutes.removalDelay = 10 * 60
+        #expect(AlertPlanner.dueGroup(meetings: [meeting], settings: tenMinutes, memory: memory, now: Fixture.date("2026-12-01 14:38")) != nil)
+        #expect(AlertPlanner.dueGroup(meetings: [meeting], settings: tenMinutes, memory: memory, now: Fixture.date("2026-12-01 14:40")) == nil)
+        let group = AlertGroup(start: meeting.start, meetings: [meeting])
+        #expect(AlertPlanner.snoozeDate(for: group, minutes: 5, now: Fixture.date("2026-12-01 14:37"), settings: tenMinutes) == Fixture.date("2026-12-01 14:40"))
+        #expect(AlertPlanner.retention(for: tenMinutes) == 10 * 60)
+    }
+
+    @Test("Retrait « Jamais » : alerte possible jusqu'à la fin de la réunion, gardée en mémoire")
+    func removalNever() {
+        var never = settings
+        never.removalDelay = nil
+        // Réveil 20 min après le début, réunion pas finie : l'alerte s'affiche ; après la fin, non.
+        #expect(AlertPlanner.dueGroup(meetings: [meeting], settings: never, memory: memory, now: Fixture.date("2026-12-01 14:50")) != nil)
+        #expect(AlertPlanner.dueGroup(meetings: [meeting], settings: never, memory: memory, now: Fixture.date("2026-12-01 15:00")) == nil)
+        // Report plafonné à la fin de la réunion.
+        let group = AlertGroup(start: meeting.start, meetings: [meeting])
+        #expect(AlertPlanner.snoozeDate(for: group, minutes: 5, now: Fixture.date("2026-12-01 14:57"), settings: never) == Fixture.date("2026-12-01 15:00"))
+        // Montrée une fois : pas de retour une heure plus tard (mémoire gardée une journée).
+        let shown = memory.markingShown(group)
+        let pruned = shown.pruning(at: Fixture.date("2026-12-01 15:30"), retention: AlertPlanner.retention(for: never))
+        #expect(pruned.shownIDs == [meeting.id])
+    }
+
+    @Test("Retrait toujours au plus tard à la fin de la réunion")
+    func removalCappedAtEnd() {
+        // Réunion de 25 min, retrait réglé à 30 min : retirée à la fin de la réunion.
+        let short = Fixture.meeting("Point", "2026-12-01 14:30", "2026-12-01 14:55")
+        var thirty = settings
+        thirty.removalDelay = 30 * 60
+        let group = AlertGroup(start: short.start, meetings: [short])
+        #expect(AlertPlanner.removalDate(for: group, settings: thirty) == Fixture.date("2026-12-01 14:55"))
+        #expect(AlertPlanner.dueGroup(meetings: [short], settings: thirty, memory: memory, now: Fixture.date("2026-12-01 14:56")) == nil)
+        // « Jamais » : retirée elle aussi à la fin de la réunion.
+        var never = settings
+        never.removalDelay = nil
+        #expect(AlertPlanner.removalDate(for: group, settings: never) == Fixture.date("2026-12-01 14:55"))
+        // Délai par défaut (5 min) plus court que la réunion : retirée à début + 5 min.
+        #expect(AlertPlanner.removalDate(for: group, settings: settings) == Fixture.date("2026-12-01 14:35"))
+    }
+
     @Test("Après un report, l'alerte revient à l'heure dite")
     func snoozeReturns() {
         let now = Fixture.date("2026-12-01 14:29")
@@ -106,12 +150,20 @@ struct AlertPlannerTests {
         #expect(AlertPlanner.dueGroup(meetings: [meeting], settings: settings, memory: snoozed, now: Fixture.date("2026-12-01 14:31")) != nil)
     }
 
-    @Test("Réunions simultanées : une seule alerte qui les liste toutes")
+    @Test("Réunions simultanées : une alerte par réunion, l'une après l'autre")
     func simultaneous() {
         let other = Fixture.meeting("Autre", "2026-12-01 14:30", "2026-12-01 15:30")
         let later = Fixture.meeting("Plus tard", "2026-12-01 14:45", "2026-12-01 15:30")
-        let group = AlertPlanner.dueGroup(meetings: [meeting, other, later], settings: settings, memory: memory, now: Fixture.date("2026-12-01 14:29"))
-        #expect(group?.meetings.map(\.title).sorted() == ["Autre", "Comité"])
+        let now = Fixture.date("2026-12-01 14:29")
+        let meetings = [meeting, other, later]
+        let first = AlertPlanner.dueGroup(meetings: meetings, settings: settings, memory: memory, now: now)!
+        #expect(first.meetings.count == 1)
+        let second = AlertPlanner.dueGroup(meetings: meetings, settings: settings, memory: memory.markingShown(first), now: now)!
+        #expect(second.meetings.count == 1)
+        #expect(Set((first.meetings + second.meetings).map(\.title)) == ["Autre", "Comité"])
+        // « Plus tard » n'est pas encore due : rien d'autre.
+        let both = memory.markingShown(first).markingShown(second)
+        #expect(AlertPlanner.dueGroup(meetings: meetings, settings: settings, memory: both, now: now) == nil)
     }
 
     @Test("Calendrier sans alerte, alerte réservée aux visios, alertes désactivées")

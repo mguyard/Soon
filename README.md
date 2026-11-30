@@ -138,21 +138,21 @@ Recognized services: Microsoft Teams, Zoom, Google Meet, Webex, Slack huddles, F
 
 ### Alert before a meeting
 
-Just before a meeting (1 minute by default), an alert shows in the top-right corner of the screen, like a notification, above every app, even in full screen. It's a Liquid Glass card that follows your Mac's appearance (light or dark, reduced transparency, increased contrast). It shows the title, the time, the service, the number of attendees and a countdown in seconds. Unlike a notification, it stays until you answer.
+Just before a meeting (1 minute by default), an alert shows in the top-right corner of the screen, like a notification, above every app, even in full screen. It's a Liquid Glass card that follows your Mac's appearance (light or dark, reduced transparency, increased contrast). It shows the title, the time, the service, the number of attendees and a countdown in seconds; **Now** at start time, then, from one minute after the start, **Started 1:23 ago**, in orange. Unlike a notification, it stays until you answer, or until it is removed (5 minutes after the start by default).
 
 The alert never takes the keyboard, so what you're typing is never interrupted: click it to use the keys below, or join with the global shortcut.
 
 | Button | Key | Action |
 |---|---|---|
 | **Join** | ↩ | Joins the meeting and closes the alert. |
-| **Snooze 2 min** | ⌘S | Shows the alert again later. The menu next to it offers 1, 2 or 5 minutes. Not beyond 5 minutes after the start. |
+| **Snooze 2 min** | ⌘S | Shows the alert again later. The menu next to it offers 1, 2 or 5 minutes. Not beyond the removal of the alert. |
 | **×** (top right) | Esc | Dismisses the alert, which won't come back for this meeting. |
 
-- When several meetings start at the same time, one alert lists them all, each with its own **Join** button.
-- If the Mac was asleep at alert time, the alert shows when it wakes up, as long as the meeting started less than 5 minutes ago.
-- Without an answer, the alert closes 5 minutes after the start.
+- Each meeting has its own alert, even meetings that start at the same time. Alerts stack in the corner, like notifications: one left unanswered never delays the next one, and when one goes, the others move up.
+- If the Mac was asleep at alert time, the alert shows when it wakes up, as long as the alert would still be shown (less than 5 minutes after the start by default).
+- Without an answer, the alert is removed 5 minutes after the start, and always at the latest at the end of the meeting. In **Settings › Alerts › Remove the alert**: 1 to 30 minutes after the start, or **Never** (it stays until you answer; until the end of the meeting, it can still be snoozed and shows after the Mac wakes up).
 - **Hide the alert from screen sharing** (on by default): you see it, people watching your screen don't. Some sharing apps capture the screen in a way that ignores this setting: check with yours before relying on it.
-- In **Settings › Alerts**: the delay (at start time, or 1 to 10 minutes before), the default snooze, all screens or the main screen only, the alert sound, alerts only for meetings with a video link, and the calendars that get an alert. **Show a Test Alert** shows what it looks like, with a fictitious meeting.
+- In **Settings › Alerts**: the delay (at start time, or 1 to 10 minutes before), when to remove it, the default snooze, all screens or the main screen only, the alert sound, alerts only for meetings with a video link, and the calendars that get an alert. **Show a Test Alert** shows what it looks like: two alerts for fictitious meetings, a few seconds apart.
 
 ### Agenda menu
 

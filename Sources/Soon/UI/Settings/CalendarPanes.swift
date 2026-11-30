@@ -86,15 +86,80 @@ struct CalendarsPane: View {
             }
         }
         GlassGroup {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(L10n.t("Titles to exclude")).font(.system(size: 13.5, weight: .medium))
-                TextField(L10n.t("Lunch, Focus, OOO"), text: $preferences.excludedKeywords)
-                    .textFieldStyle(.roundedBorder)
-                    .accessibilityLabel(L10n.t("Titles to exclude"))
-            }
-            .padding(.vertical, 12)
+            ExcludedTitlesEditor(text: $preferences.excludedKeywords)
         }
-        PaneFootnote(text: L10n.t("Separate words with commas. Case and accents don't matter. Hidden events are ignored everywhere: menu bar, agenda, alerts, Focus and shortcut."))
+        PaneFootnote(text: L10n.t("An event whose title contains one of these words is hidden. Case and accents don't matter. Hidden events are ignored everywhere: menu bar, agenda, alerts, Focus and shortcut."))
+    }
+}
+
+/// Titres à exclure : une ligne par mot, − pour le retirer, + (ou ↩︎) pour en ajouter.
+/// Toujours enregistrés en une seule chaîne séparée par des virgules (`FilterSettings.keywords(from:)`).
+struct ExcludedTitlesEditor: View {
+    @Binding var text: String
+    @State private var draft = ""
+
+    private var keywords: [String] { FilterSettings.keywords(from: text) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 12) {
+                rowTile("text.badge.xmark", TilePalette.pink)
+                Text(L10n.t("Titles to exclude")).font(.system(size: 13.5, weight: .medium))
+                Spacer()
+            }
+            .padding(.vertical, 11)
+            ForEach(keywords, id: \.self) { keyword in
+                Divider().opacity(0.6)
+                HStack(spacing: 10) {
+                    Text(keyword).lineLimit(1)
+                    Spacer()
+                    Button {
+                        remove(keyword)
+                    } label: {
+                        Image(systemName: "minus.circle.fill").foregroundStyle(.red)
+                    }
+                    .buttonStyle(.borderless)
+                    .help(L10n.t("Remove"))
+                    .accessibilityLabel(L10n.f("Remove %@", keyword))
+                }
+                .padding(.vertical, 8)
+                .padding(.leading, 42)
+            }
+            Divider().opacity(0.6)
+            HStack(spacing: 10) {
+                TextField(L10n.t("Add a word, such as Lunch"), text: $draft)
+                    .textFieldStyle(.roundedBorder)
+                    .onSubmit(add)
+                    .accessibilityLabel(L10n.t("Add a title to exclude"))
+                Button(action: add) {
+                    Image(systemName: "plus.circle.fill").foregroundStyle(.green)
+                }
+                .buttonStyle(.borderless)
+                .disabled(draft.trimmingCharacters(in: .whitespaces).isEmpty)
+                .help(L10n.t("Add"))
+                .accessibilityLabel(L10n.t("Add"))
+            }
+            .padding(.vertical, 10)
+            .padding(.leading, 42)
+        }
+    }
+
+    /// Ajoute le ou les mots saisis (« Lunch, Focus » en ajoute deux), sans doublon.
+    private func add() {
+        var list = keywords
+        for word in FilterSettings.keywords(from: draft) where !list.contains(where: { same($0, word) }) {
+            list.append(word)
+        }
+        text = list.joined(separator: ", ")
+        draft = ""
+    }
+
+    private func remove(_ keyword: String) {
+        text = keywords.filter { $0 != keyword }.joined(separator: ", ")
+    }
+
+    private func same(_ lhs: String, _ rhs: String) -> Bool {
+        lhs.compare(rhs, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
     }
 }
 
@@ -107,7 +172,7 @@ struct AlertsPane: View {
     var body: some View {
         GlassGroup {
             OnboardingRow(tile: rowTile("bell.badge.fill", TilePalette.pink), title: L10n.t("Alert before meetings"),
-                          detail: L10n.t("A notification-style card in the top-right corner, above every app, even in full screen. It stays until you answer."), divider: false) {
+                          detail: L10n.t("A notification-style card in the top-right corner, above every app, even in full screen."), divider: false) {
                 RowToggle(isOn: $preferences.alertsEnabled)
             }
         }
@@ -118,6 +183,15 @@ struct AlertsPane: View {
                         Text(L10n.t("At start time")).tag(0)
                         ForEach(1...10, id: \.self) { minutes in
                             Text(L10n.f("%lld min before", Int64(minutes))).tag(minutes)
+                        }
+                    }
+                    .labelsHidden().fixedSize()
+                }
+                OnboardingRow(tile: rowTile("clock.badge.xmark", TilePalette.gray), title: L10n.t("Remove the alert"),
+                              detail: L10n.t("Without an answer. Until then, it can be snoozed and shows after the Mac wakes up.")) {
+                    Picker("", selection: $preferences.alertRemovalMinutes) {
+                        ForEach(Preferences.alertRemovalChoices, id: \.self) { minutes in
+                            Text(minutes == 0 ? L10n.t("Never") : L10n.f("%lld min after the start", Int64(minutes))).tag(minutes)
                         }
                     }
                     .labelsHidden().fixedSize()

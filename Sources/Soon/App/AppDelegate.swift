@@ -35,6 +35,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             AppController.shared.showTestAlert()
             return
         }
+        // Simulation d'alertes empilées (développement) : une réunion commencée, deux simultanées.
+        if CommandLine.arguments.contains("--test-alerts") {
+            AppController.shared.showSimulatedAlerts()
+            return
+        }
+        // Réglages ouverts sur une section (développement) : « --settings calendars ».
+        if let index = CommandLine.arguments.firstIndex(of: "--settings") {
+            let name = index + 1 < CommandLine.arguments.count ? CommandLine.arguments[index + 1] : ""
+            AppController.shared.openSettings(tab: SettingsTab(rawValue: name) ?? .general)
+            return
+        }
         // Présentation ouverte sur une page (développement) : « --onboarding 6 » pour la page 6.
         if let index = CommandLine.arguments.firstIndex(of: "--onboarding") {
             let number = index + 1 < CommandLine.arguments.count ? Int(CommandLine.arguments[index + 1]) ?? 1 : 1

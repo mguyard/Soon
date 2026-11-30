@@ -138,21 +138,21 @@ Services reconnus : Microsoft Teams, Zoom, Google Meet, Webex, huddles Slack, Fa
 
 ### Alerte avant une réunion
 
-Juste avant une réunion (1 minute par défaut), une alerte s'affiche en haut à droite de l'écran, comme une notification, au-dessus de toutes les apps, même en plein écran. C'est une carte Liquid Glass qui suit l'apparence de votre Mac (clair ou sombre, transparence réduite, contraste augmenté). Elle montre le titre, l'horaire, le service, le nombre de participants et un décompte à la seconde. Contrairement à une notification, elle reste jusqu'à votre réponse.
+Juste avant une réunion (1 minute par défaut), une alerte s'affiche en haut à droite de l'écran, comme une notification, au-dessus de toutes les apps, même en plein écran. C'est une carte Liquid Glass qui suit l'apparence de votre Mac (clair ou sombre, transparence réduite, contraste augmenté). Elle montre le titre, l'horaire, le service, le nombre de participants et un décompte à la seconde ; **Maintenant** à l'heure de début, puis, à partir d'une minute après le début, **Commencée depuis 1:23**, en orange. Contrairement à une notification, elle reste jusqu'à votre réponse, ou jusqu'à son retrait (5 minutes après le début par défaut).
 
 L'alerte ne prend jamais le clavier : votre frappe n'est jamais interrompue. Cliquez dessus pour utiliser les touches ci-dessous, ou rejoignez avec le raccourci global.
 
 | Bouton | Touche | Action |
 |---|---|---|
 | **Rejoindre** | ↩ | Rejoint la réunion et ferme l'alerte. |
-| **Plus tard (2 min)** | ⌘S | Réaffiche l'alerte plus tard. Le menu à côté propose 1, 2 ou 5 minutes. Pas au-delà de 5 minutes après le début. |
+| **Plus tard (2 min)** | ⌘S | Réaffiche l'alerte plus tard. Le menu à côté propose 1, 2 ou 5 minutes. Pas au-delà du retrait de l'alerte. |
 | **×** (en haut à droite) | Échap | Ignore l'alerte, qui ne reviendra pas pour cette réunion. |
 
-- Quand plusieurs réunions commencent en même temps, une seule alerte les liste toutes, chacune avec son bouton **Rejoindre**.
-- Si le Mac était en veille à l'heure de l'alerte, elle s'affiche au réveil, tant que la réunion a commencé il y a moins de 5 minutes.
-- Sans réponse, l'alerte se ferme 5 minutes après le début.
+- Chaque réunion a sa propre alerte, même quand plusieurs commencent en même temps. Les alertes s'empilent dans le coin, comme les notifications : une alerte laissée sans réponse ne retarde jamais la suivante, et quand l'une part, les autres remontent.
+- Si le Mac était en veille à l'heure de l'alerte, elle s'affiche au réveil, tant que l'alerte serait encore affichée (moins de 5 minutes après le début par défaut).
+- Sans réponse, l'alerte se retire 5 minutes après le début, et toujours au plus tard à la fin de la réunion. Dans **Réglages › Alertes › Retirer l'alerte** : de 1 à 30 minutes après le début, ou **Jamais** (elle reste jusqu'à votre réponse ; jusqu'à la fin de la réunion, elle peut encore être reportée et s'affiche au réveil du Mac).
 - **Masquer l'alerte dans les partages d'écran** (activé par défaut) : vous la voyez ; ceux qui regardent votre écran, non. Certaines apps de partage capturent l'écran d'une façon qui ignore ce réglage : vérifiez avec la vôtre avant de vous y fier.
-- Dans **Réglages › Alertes** : le délai (à l'heure de début, ou 1 à 10 minutes avant), le report par défaut, tous les écrans ou l'écran principal seulement, le son d'alerte, les alertes réservées aux réunions avec un lien de visio, et les calendriers qui déclenchent une alerte. **Afficher une alerte d'essai** montre à quoi elle ressemble, avec une réunion fictive.
+- Dans **Réglages › Alertes** : le délai (à l'heure de début, ou 1 à 10 minutes avant), le moment de son retrait, le report par défaut, tous les écrans ou l'écran principal seulement, le son d'alerte, les alertes réservées aux réunions avec un lien de visio, et les calendriers qui déclenchent une alerte. **Afficher une alerte d'essai** montre à quoi elle ressemble : deux alertes pour des réunions fictives, à quelques secondes d'intervalle.
 
 ### Menu de l'agenda
 

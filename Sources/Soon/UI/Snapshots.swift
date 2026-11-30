@@ -112,6 +112,17 @@ enum Snapshots {
             }
         }
 
+        // Alerte après l'heure de début : « Commencée depuis 1:23 ».
+        let lateStart = Date().addingTimeInterval(-83)
+        let late = AlertModel(group: AlertGroup(start: lateStart, meetings: [sample]), canSnooze: true, snoozeMinutes: 2)
+        save(AlertView(model: late, actions: actions).padding(20).background { OnboardingWallpaper(animated: false) },
+             size: CGSize(width: 440, height: 240), to: folder.appendingPathComponent("alert-late.png"))
+
+        // Titres à exclure (bas de Réglages › Calendriers, hors de la capture de la fenêtre).
+        save(GlassGroup { ExcludedTitlesEditor(text: .constant("Lunch, Focus, OOO")) }.padding(20).frame(width: 540)
+                .background { OnboardingWallpaper(animated: false) },
+             size: CGSize(width: 540, height: 300), to: folder.appendingPathComponent("excluded-titles.png"))
+
         // Commande Homebrew de la carte de mise à jour (Réglages › À propos, version disponible).
         save(HomebrewCommand(command: AboutPane.homebrewUpgradeCommand).padding(20).frame(width: 480).background { OnboardingWallpaper(animated: false) },
              size: CGSize(width: 480, height: 80), to: folder.appendingPathComponent("homebrew-command.png"))

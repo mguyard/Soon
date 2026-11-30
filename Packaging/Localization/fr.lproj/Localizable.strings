@@ -57,7 +57,6 @@
 "Open in Calendar" = "Ouvrir dans Calendrier";
 "Meeting starting soon: %@" = "Réunion imminente : %@";
 "Starting soon" = "Bientôt";
-"Now" = "Maintenant";
 "Starts in %@" = "Commence dans %@";
 "No video link" = "Pas de lien de visio";
 "1 attendee" = "1 participant";
@@ -105,8 +104,6 @@
 "Solo blocks and focus time." = "Créneaux personnels, temps de concentration.";
 "Events without a video link" = "Évènements sans lien de visio";
 "Titles to exclude" = "Titres à exclure";
-"Lunch, Focus, OOO" = "Déjeuner, Focus, Absent";
-"Separate words with commas. Case and accents don't matter. Hidden events are ignored everywhere: menu bar, agenda, alerts, Focus and shortcut." = "Séparez les mots par des virgules. Majuscules et accents ne comptent pas. Les évènements masqués sont ignorés partout : barre des menus, agenda, alertes, Concentration et raccourci.";
 "Show the alert" = "Afficher l'alerte";
 "At start time" = "À l'heure de début";
 "%lld min before" = "%lld min avant";
@@ -247,7 +244,6 @@
 "In 24 hours" = "Dans 24 heures";
 "In %@" = "Dans %@";
 "Alert before meetings" = "Alerte avant les réunions";
-"A notification-style card in the top-right corner, above every app, even in full screen. It stays until you answer." = "Une carte façon notification en haut à droite, au-dessus de toutes les apps, même en plein écran. Elle reste jusqu’à votre réponse.";
 "The alert never takes the keyboard: what you are typing is never interrupted. Click it to use ↩ to join, ⌘S to snooze and Esc to dismiss, or join with the global shortcut." = "L’alerte ne prend jamais le clavier : votre frappe n’est jamais interrompue. Cliquez dessus pour utiliser ↩ (rejoindre), ⌘S (reporter) et Échap (ignorer), ou rejoignez avec le raccourci global.";
 "Copies them, ready to paste in a message." = "Les copie, prêts à coller dans un message.";
 "The largest free slot follows your working hours (Settings › Availability)." = "Le plus grand créneau libre suit vos heures de travail (Réglages › Disponibilités).";
@@ -305,3 +301,17 @@
 "Subscribed Calendars" = "Calendriers abonnés";
 "On My Mac" = "Sur mon Mac";
 "Calendar: %@ (%@)" = "Calendrier : %@ (%@)";
+"Started %@ ago" = "Commencée depuis %@";
+"Remove the alert" = "Retirer l’alerte";
+"Without an answer. Until then, it can be snoozed and shows after the Mac wakes up." = "Sans réponse de votre part. D’ici là, elle peut être reportée et s’affiche au réveil du Mac.";
+"%lld min after the start" = "%lld min après le début";
+"Never" = "Jamais";
+"A notification-style card in the top-right corner, above every app, even in full screen." = "Une carte façon notification en haut à droite, au-dessus de toutes les apps, même en plein écran.";
+"An event whose title contains one of these words is hidden. Case and accents don't matter. Hidden events are ignored everywhere: menu bar, agenda, alerts, Focus and shortcut." = "Un évènement dont le titre contient l’un de ces mots est masqué. Les majuscules et les accents ne comptent pas. Les évènements masqués sont ignorés partout : barre des menus, agenda, alertes, Concentration et raccourci.";
+"Add a word, such as Lunch" = "Ajouter un mot, par exemple Déjeuner";
+"Add a title to exclude" = "Ajouter un titre à exclure";
+"Add" = "Ajouter";
+"Remove" = "Retirer";
+"Remove %@" = "Retirer %@";
+"Now" = "Maintenant";
+"Second test meeting" = "Seconde réunion d’essai";
