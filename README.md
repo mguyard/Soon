@@ -72,6 +72,7 @@ The interface is available in English and French.
 **With [Homebrew](https://brew.sh):**
 
 ```bash
+brew update                          # refreshes the tap if it is already on your Mac (Recto users)
 brew tap mguyard/tap
 brew trust --cask mguyard/tap/soon   # Homebrew asks you to trust casks from outside its official repository
 brew install --cask soon
@@ -308,7 +309,7 @@ Something else? [Open an issue](https://github.com/mguyard/Soon/issues/new/choos
 
 ## Updating or uninstalling
 
-**Updating:** with Homebrew, run `brew upgrade`. Otherwise, download the [latest version](https://github.com/mguyard/Soon/releases/latest/download/Soon.dmg), quit Soon (menu › **Quit Soon**) and replace the app in Applications. When a new version is out, the Soon menu says so, and **Settings › About** offers the download (or the `brew upgrade soon` command if you installed with Homebrew).
+**Updating:** with Homebrew, run `brew update && brew upgrade`. Otherwise, download the [latest version](https://github.com/mguyard/Soon/releases/latest/download/Soon.dmg), quit Soon (menu › **Quit Soon**) and replace the app in Applications. When a new version is out, the Soon menu says so, and **Settings › About** offers the download (or the `brew upgrade soon` command if you installed with Homebrew).
 
 **Uninstalling:**
 
