@@ -232,6 +232,14 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
     func show(page: OnboardingModel.Page = .welcome) {
         model.refresh()
         model.go(to: page)
+        #if DEBUG
+        // « --retina-screen » : fenêtre au centre d'un écran Retina (captures nettes pour la documentation).
+        if CommandLine.arguments.contains("--retina-screen"),
+           let screen = NSScreen.screens.first(where: { $0.backingScaleFactor >= 2 }) {
+            let frame = screen.visibleFrame
+            window.setFrameOrigin(NSPoint(x: frame.midX - window.frame.width / 2, y: frame.midY - window.frame.height / 2))
+        }
+        #endif
         AppController.shared.bringToFront(window)
     }
 

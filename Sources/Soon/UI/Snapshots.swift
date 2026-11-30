@@ -135,9 +135,15 @@ enum Snapshots {
         .background { OnboardingWallpaper(animated: false) }
     }
 
+    /// Fenêtre hors écran rendue en double résolution : captures nettes sur un écran Retina ou
+    /// dans un document, même depuis un Mac à écran standard.
+    private final class RetinaWindow: NSWindow {
+        override var backingScaleFactor: CGFloat { 2 }
+    }
+
     private static func save<V: View>(_ view: V, size: CGSize, to url: URL, wait: TimeInterval = 0.4) {
-        let window = NSWindow(contentRect: NSRect(origin: NSPoint(x: -10_000, y: -10_000), size: size),
-                              styleMask: [.borderless], backing: .buffered, defer: false)
+        let window = RetinaWindow(contentRect: NSRect(origin: NSPoint(x: -10_000, y: -10_000), size: size),
+                                  styleMask: [.borderless], backing: .buffered, defer: false)
         let host = NSHostingView(rootView: view.frame(width: size.width, height: size.height))
         host.frame = NSRect(origin: .zero, size: size)
         window.contentView = host

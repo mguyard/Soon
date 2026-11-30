@@ -20,7 +20,7 @@ enum MenuBarGlyph {
             return true
         }
         #if DEBUG
-        let image = devBadge ? withDevBadge(base) : base
+        let image = devBadge && !hidesDevBadge ? withDevBadge(base) : base
         #else
         let image = base
         #endif
@@ -70,6 +70,9 @@ enum MenuBarGlyph {
     }
 
     #if DEBUG
+    /// « --no-dev-badge » : sans le marteau (captures pour une présentation ou la documentation).
+    private static let hidesDevBadge = CommandLine.arguments.contains("--no-dev-badge")
+
     /// Soon Dev : un petit marteau en bas à droite, comme Recto Dev, pour la distinguer de la
     /// version installée quand les deux icônes sont côte à côte.
     private static func withDevBadge(_ base: NSImage) -> NSImage {
