@@ -6,6 +6,12 @@ All notable changes to Soon. Versions follow [semantic versioning](https://semve
 - 🐞 **Bug fixes** (`fix` commits)
 - 🔧 **Maintenance** (tooling, documentation)
 
+## Unreleased
+
+### 🐞 Bug fixes
+
+- Welcome tour: the edges of the glass demo panel no longer show the windows around Soon. The blocks on the panel used a system material, which can draw what lies behind the window; they now use Liquid Glass, as in Recto.
+
 ## 1.1.1 — 2026-11-30
 
 ### 🐞 Bug fixes

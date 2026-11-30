@@ -156,7 +156,7 @@ struct OpeningMeetingCard: View {
             if spinning { ProgressView().controlSize(.small) }
         }
         .padding(14)
-        .background(.regularMaterial, in: .rect(cornerRadius: 14))
+        .glassEffect(.regular, in: .rect(cornerRadius: 14))
     }
 }
 
@@ -244,7 +244,7 @@ struct SlotsDemo: View {
                 Label(L10n.t("1 slot copied"), systemImage: "doc.on.clipboard")
                     .font(.callout.weight(.medium))
                     .padding(.horizontal, 14).padding(.vertical, 8)
-                    .background(.regularMaterial, in: .capsule)
+                    .glassEffect(.regular, in: .capsule)
                     .opacity(copied ? 1 : 0)
                     .scaleEffect(copied ? 1 : 0.9)
                 Spacer()
@@ -275,7 +275,7 @@ struct SlotsDemo: View {
         }
         .padding(8)
         .frame(width: 176)
-        .background(.regularMaterial, in: .rect(cornerRadius: 10))
+        .glassEffect(.regular, in: .rect(cornerRadius: 10))
     }
 
     private var submenu: some View {
@@ -298,7 +298,7 @@ struct SlotsDemo: View {
         }
         .padding(8)
         .frame(width: 196, alignment: .leading)
-        .background(.regularMaterial, in: .rect(cornerRadius: 10))
+        .glassEffect(.regular, in: .rect(cornerRadius: 10))
     }
 
     private func placeholder(_ width: CGFloat) -> some View {

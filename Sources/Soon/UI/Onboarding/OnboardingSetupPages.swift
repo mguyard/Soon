@@ -65,7 +65,7 @@ private struct GlyphLegend: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial, in: .rect(cornerRadius: 12))
+        .glassEffect(.regular, in: .rect(cornerRadius: 12))
     }
 }
 
@@ -280,7 +280,7 @@ struct ExtrasPage: View {
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.regularMaterial, in: .rect(cornerRadius: 12))
+            .glassEffect(.regular, in: .rect(cornerRadius: 12))
             .opacity(preferences.showSummary ? 1 : 0.4)
             OnboardingNotice(symbol: "lock.shield.fill",
                              text: L10n.t("Apple Intelligence only reads the invitation's text, on this Mac. A link it proposes is kept only if it appears word for word in the invitation."))

@@ -123,7 +123,7 @@ struct MenuBarSample: View {
         .font(.system(size: 13))
         .padding(.horizontal, 14)
         .frame(height: 30)
-        .background(.regularMaterial, in: .rect(cornerRadius: 10))
+        .glassEffect(.regular, in: .rect(cornerRadius: 10))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(L10n.f("Preview: %@", display.text ?? display.accessibilityLabel))
     }
@@ -167,7 +167,7 @@ struct AgendaSample: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial, in: .rect(cornerRadius: 12))
+        .glassEffect(.regular, in: .rect(cornerRadius: 12))
         .accessibilityElement(children: .combine)
     }
 
