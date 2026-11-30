@@ -2,7 +2,7 @@
 
 All notable changes to Soon. Versions follow [semantic versioning](https://semver.org). Release notes on GitHub list every merged pull request.
 
-## Unreleased
+## 1.0.1 — 2026-11-30
 
 - Events lasting 24 hours or more, even with times, count as all-day events: no more "in progress" meeting for three days during a conference.
 - Offscreen diagnostics list the events hidden by the filters, with the reason.
