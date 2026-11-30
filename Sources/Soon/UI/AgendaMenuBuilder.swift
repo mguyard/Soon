@@ -61,6 +61,8 @@ struct AgendaContext {
     let freeSlots: () -> [DateInterval]
     let copySlots: ([DateInterval]) -> Void
     let openAvailability: () -> Void
+    /// Compte de chaque calendrier (identifiant → « iCloud », « Exchange »…), pour la bulle d'aide.
+    var calendarAccounts: [String: String] = [:]
 }
 
 /// Menu de l'agenda du jour : résumé, en cours, à venir, plus tôt aujourd'hui, demain.
@@ -197,12 +199,14 @@ enum AgendaMenuBuilder {
         let primary = ActionMenuItem("") { context.join(meeting) }
         primary.attributedTitle = rowTitle(time: time, title: title, past: past, color: meeting.calendarColor)
         primary.badge = NSMenuItemBadge(string: provider ?? "—")
-        // La pastille porte la couleur du calendrier ; son nom est dans la bulle d'aide de la ligne
-        // (un menu macOS n'a pas de bulle propre à l'image d'un élément).
-        var tooltip = [meeting.displayTitle]
-        if !meeting.calendarTitle.isEmpty { tooltip.append(L10n.f("Calendar: %@", meeting.calendarTitle)) }
+        // Bulle d'aide : le calendrier et son compte (la pastille n'en montre que la couleur), et le
+        // titre complet seulement s'il est tronqué dans la ligne.
+        let calendarLine = calendarDescription(meeting, accounts: context.calendarAccounts)
+        var tooltip: [String] = []
+        if title != meeting.displayTitle { tooltip.append(meeting.displayTitle) }
+        if let calendarLine { tooltip.append(calendarLine) }
         if meeting.link?.source == .ai { tooltip.append(L10n.t("Link found by Apple Intelligence")) }
-        primary.toolTip = tooltip.joined(separator: "\n")
+        primary.toolTip = tooltip.isEmpty ? nil : tooltip.joined(separator: "\n")
         menu.addItem(primary)
 
         let alternate = ActionMenuItem("") { context.openInCalendar(meeting) }
@@ -210,8 +214,17 @@ enum AgendaMenuBuilder {
         alternate.badge = NSMenuItemBadge(string: L10n.t("Calendar"))
         alternate.isAlternate = true
         alternate.keyEquivalentModifierMask = [.option]
-        alternate.toolTip = L10n.t("Open in Calendar") + (meeting.calendarTitle.isEmpty ? "" : "\n" + L10n.f("Calendar: %@", meeting.calendarTitle))
+        alternate.toolTip = ([L10n.t("Open in Calendar")] + [calendarLine].compactMap { $0 }).joined(separator: "\n")
         menu.addItem(alternate)
+    }
+
+    /// « Calendrier : Travail (Exchange) ».
+    private static func calendarDescription(_ meeting: Meeting, accounts: [String: String]) -> String? {
+        guard !meeting.calendarTitle.isEmpty else { return nil }
+        guard let account = accounts[meeting.calendarID], !account.isEmpty, account != meeting.calendarTitle else {
+            return L10n.f("Calendar: %@", meeting.calendarTitle)
+        }
+        return L10n.f("Calendar: %@ (%@)", meeting.calendarTitle, account)
     }
 
     /// Pastille du calendrier, heure, titre. La pastille est dans le texte : macOS 26 et suivants

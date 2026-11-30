@@ -23,6 +23,9 @@
 "Copy the next available slots" = "Copy the next available slots";
 "The shortcut took more than 10 seconds." = "The shortcut took more than 10 seconds.";
 "The shortcut failed." = "The shortcut failed.";
+"Other" = "Other";
+"Subscribed Calendars" = "Subscribed Calendars";
+"On My Mac" = "On My Mac";
 "%lld min" = "%lld min";
 "%lld h %@" = "%lld h %@";
 "now" = "now";
@@ -61,10 +64,11 @@
 "Copy All %lld Slots" = "Copy All %lld Slots";
 "Availability Settings…" = "Availability Settings…";
 "All day" = "All day";
-"Calendar: %@" = "Calendar: %@";
 "Link found by Apple Intelligence" = "Link found by Apple Intelligence";
 "Calendar" = "Calendar";
 "Open in Calendar" = "Open in Calendar";
+"Calendar: %@" = "Calendar: %@";
+"Calendar: %@ (%@)" = "Calendar: %@ (%@)";
 "Meeting starting soon: %@" = "Meeting starting soon: %@";
 "Starting soon" = "Starting soon";
 "Dismiss" = "Dismiss";
@@ -183,7 +187,6 @@
 "No" = "No";
 "One per half day" = "One per half day";
 "One per day" = "One per day";
-"Other" = "Other";
 "Enable new calendars automatically" = "Enable new calendars automatically";
 "A calendar added later in Calendar is used right away." = "A calendar added later in Calendar is used right away.";
 "EVENTS TO HIDE" = "EVENTS TO HIDE";

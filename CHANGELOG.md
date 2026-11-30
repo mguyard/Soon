@@ -2,6 +2,11 @@
 
 All notable changes to Soon. Versions follow [semantic versioning](https://semver.org). Release notes on GitHub list every merged pull request.
 
+## Unreleased
+
+- Agenda menu: hovering a meeting shows its calendar and account instead of repeating the title (the full title only when it is truncated).
+- Calendars are sorted alphabetically, accounts first, and the generic account names are translated (Other, Subscribed Calendars, On My Mac).
+
 ## 1.0.3 — 2026-11-30
 
 - Alert: the Join button stays blue (active) even when Soon isn't the frontmost app, which is almost always the case when the alert appears.

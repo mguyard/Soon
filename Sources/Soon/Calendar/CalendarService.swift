@@ -61,13 +61,38 @@ final class CalendarService {
 
     // MARK: - Calendriers
 
+    /// Calendriers groupés par compte, comptes puis calendriers dans l'ordre alphabétique
+    /// (sans tenir compte des majuscules : « iCloud » entre « Exchange » et « Sur mon Mac »).
     func calendars() -> [CalendarInfo] {
         guard access == .granted else { return [] }
         return store.calendars(for: .event).map { calendar in
             CalendarInfo(id: calendar.calendarIdentifier, title: calendar.title, color: Self.color(calendar.cgColor),
-                         accountID: calendar.source?.sourceIdentifier ?? "", accountTitle: calendar.source?.title ?? "")
+                         accountID: calendar.source?.sourceIdentifier ?? "", accountTitle: Self.accountTitle(of: calendar.source))
         }
-        .sorted { ($0.accountTitle, $0.title) < ($1.accountTitle, $1.title) }
+        .sorted { lhs, rhs in
+            let account = lhs.accountTitle.localizedStandardCompare(rhs.accountTitle)
+            guard account == .orderedSame else { return account == .orderedAscending }
+            return lhs.title.localizedStandardCompare(rhs.title) == .orderedAscending
+        }
+    }
+
+    /// Nom du compte affiché. EventKit donne des noms génériques en anglais (« Other »,
+    /// « Subscribed Calendars », « On My Mac ») : ils sont traduits ; les autres (iCloud, le nom
+    /// d'un compte Exchange ou Google) restent tels quels.
+    static func accountTitle(of source: EKSource?) -> String {
+        guard let source else { return L10n.t("Other") }
+        switch source.sourceType {
+        case .subscribed: return L10n.t("Subscribed Calendars")
+        case .local: return L10n.t("On My Mac")
+        case .birthdays: return L10n.t("Other")
+        default: break
+        }
+        switch source.title {
+        case "", "Other": return L10n.t("Other")
+        case "Subscribed Calendars": return L10n.t("Subscribed Calendars")
+        case "On My Mac": return L10n.t("On My Mac")
+        default: return source.title
+        }
     }
 
     // MARK: - Évènements

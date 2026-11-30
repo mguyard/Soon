@@ -30,7 +30,8 @@ Tip: **Settings › Alerts › Show a Test Alert** shows the alert at any time. 
 - [ ] **Shortcut**: **⌃⌥J** joins the next meeting (within 5 minutes) or the current one; with nothing to join, a beep and **No meeting to join** under the icon, gone after 2 seconds.
 - [ ] **⌥-click** on a meeting in the menu opens it in Calendar.
 - [ ] **Multi-day events**: an all-day event over several days shows under **All Day** on each day; an event of 24 hours or more with times (Monday 9:00 to Wednesday 18:00) shows there too, never as **In Progress**, and triggers neither alert nor Focus.
-- [ ] **Calendar colors**: each meeting of the menu starts with a dot in its calendar's color (the color set in Calendar), also visible when the row is highlighted; hovering the row shows the calendar's name.
+- [ ] **Calendar colors**: each meeting of the menu starts with a dot in its calendar's color (the color set in Calendar), also visible when the row is highlighted; hovering the row shows the calendar and its account ("Calendar: Work (Exchange)"), and the full title only when the row truncates it.
+- [ ] **Accounts**: in Settings › Calendars, Settings › Alerts and page 2 of the welcome tour, accounts and calendars are sorted alphabetically (iCloud among the others), and the generic accounts are translated (Other → Autres, Subscribed Calendars → Calendriers abonnés, On My Mac → Sur mon Mac).
 
 ## Alert before a meeting
 
