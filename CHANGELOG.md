@@ -2,7 +2,7 @@
 
 All notable changes to Soon. Versions follow [semantic versioning](https://semver.org). Release notes on GitHub list every merged pull request.
 
-## Unreleased
+## 1.0.2 — 2026-11-30
 
 - Settings › About: when installed with Homebrew, the update card shows `brew update && brew upgrade soon` (without `brew update`, Homebrew doesn't see the new version), with a button to copy it.
 
