@@ -42,6 +42,8 @@ extension View {
                     .position(x: point.x + 7, y: point.y + 10)   // la pointe de la flèche sur le point visé
                     .opacity(visible ? 1 : 0)
                     .animation(.easeInOut(duration: 0.7), value: aim)
+                    // Le pointeur n'apparaît que pendant la démonstration, puis s'efface.
+                    .animation(.easeInOut(duration: 0.3), value: visible)
             }
             .allowsHitTesting(false)
             .accessibilityHidden(true)
@@ -183,7 +185,7 @@ struct AgendaClickDemo: View {
             Spacer(minLength: 12)
         }
         .frame(maxHeight: .infinity)
-        .demoPointer(aim: aim, clicking: clicking, visible: demoAnimated(reduceMotion))
+        .demoPointer(aim: aim, clicking: clicking, visible: demoAnimated(reduceMotion) && playing)
         .task(id: run) { await play() }
     }
 
@@ -251,7 +253,7 @@ struct SlotsDemo: View {
             Spacer(minLength: 12)
         }
         .frame(maxHeight: .infinity)
-        .demoPointer(aim: aim, clicking: clicking, visible: demoAnimated(reduceMotion))
+        .demoPointer(aim: aim, clicking: clicking, visible: demoAnimated(reduceMotion) && playing)
         .task(id: run) { await play() }
     }
 
@@ -414,7 +416,7 @@ struct AlertDemo: View {
             Spacer(minLength: 12)
         }
         .frame(maxHeight: .infinity)
-        .demoPointer(aim: aim, clicking: clicking, visible: demoAnimated(reduceMotion))
+        .demoPointer(aim: aim, clicking: clicking, visible: demoAnimated(reduceMotion) && playing)
         .task(id: run) { await play() }
     }
 

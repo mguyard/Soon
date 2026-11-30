@@ -291,22 +291,25 @@ struct AlertView: View {
             }
             Spacer(minLength: 0)
             if let first = model.group.meetings.first {
-                let title = first.link == nil ? L10n.t("Open in Calendar") : L10n.t("Join")
-                if isPreview {
-                    // Aperçu : dessiné comme le bouton de la vraie alerte, qui est toujours active ;
-                    // le bouton système se griserait quand la fenêtre de présentation n'est pas active.
-                    Text(title)
-                        .font(.body.weight(.medium))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 12).padding(.vertical, 5)
-                        .background(Color.accentColor, in: .capsule)
-                } else {
-                    Button(title) { actions.join(first) }
-                        .keyboardShortcut(.defaultAction)
-                        .buttonStyle(.glassProminent)
-                }
+                // Style propre, toujours à la couleur d'accent : le bouton système se griserait, car
+                // Soon n'est presque jamais l'app active quand l'alerte arrive.
+                Button(first.link == nil ? L10n.t("Open in Calendar") : L10n.t("Join")) { actions.join(first) }
+                    .keyboardShortcut(isPreview ? nil : .defaultAction)
+                    .buttonStyle(AccentCapsuleButtonStyle())
             }
         }
         .controlSize(.regular)
+    }
+}
+
+/// Bouton principal de l'alerte : capsule à la couleur d'accent, active même quand Soon ne l'est pas.
+private struct AccentCapsuleButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.body.weight(.medium))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 12).padding(.vertical, 5)
+            .background(Color.accentColor.opacity(configuration.isPressed ? 0.75 : 1), in: .capsule)
+            .contentShape(.capsule)
     }
 }
