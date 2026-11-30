@@ -2,7 +2,7 @@
 
 All notable changes to Soon. Versions follow [semantic versioning](https://semver.org). Release notes on GitHub list every merged pull request.
 
-## Unreleased
+## 1.1.0 — 2026-11-30
 
 - Alert: **Now** during the first minute after the start, then the header shows **Started 1:00 ago** in orange, counting.
 - Settings › Alerts › Remove the alert: 1 to 30 minutes after the start (5 by default), or never. The same delay limits snoozing and the catch-up after sleep.
