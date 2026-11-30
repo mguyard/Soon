@@ -112,6 +112,10 @@ enum Snapshots {
             }
         }
 
+        // Commande Homebrew de la carte de mise à jour (Réglages › À propos, version disponible).
+        save(HomebrewCommand(command: AboutPane.homebrewUpgradeCommand).padding(20).frame(width: 480).background { OnboardingWallpaper(animated: false) },
+             size: CGSize(width: 480, height: 80), to: folder.appendingPathComponent("homebrew-command.png"))
+
         for glyph in [StatusGlyph.upcoming, .empty, .live, .warning] {
             let image = MenuBarGlyph.image(glyph)
             let big = NSImage(size: NSSize(width: 144, height: 144), flipped: false) { rect in

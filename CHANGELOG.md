@@ -2,6 +2,10 @@
 
 All notable changes to Soon. Versions follow [semantic versioning](https://semver.org). Release notes on GitHub list every merged pull request.
 
+## Unreleased
+
+- Settings › About: when installed with Homebrew, the update card shows `brew update && brew upgrade soon` (without `brew update`, Homebrew doesn't see the new version), with a button to copy it.
+
 ## 1.0.1 — 2026-11-30
 
 - Events lasting 24 hours or more, even with times, count as all-day events: no more "in progress" meeting for three days during a conference.

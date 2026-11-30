@@ -249,6 +249,8 @@
 "Check Now" = "Check Now";
 "Never checked" = "Never checked";
 "Last checked: %@" = "Last checked: %@";
+"Copied" = "Copied";
+"Copy the command" = "Copy the command";
 "Open web meetings in" = "Open web meetings in";
 "Default browser" = "Default browser";
 "Without a link, Soon opens the event in Calendar." = "Without a link, Soon opens the event in Calendar.";

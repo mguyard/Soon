@@ -59,6 +59,10 @@ Tip: **Settings › Alerts › Show a Test Alert** shows the alert at any time. 
 - [ ] **Nothing free**: with no working day checked, the submenu says **No available slot in the next two weeks**, and the shortcut beeps.
 - [ ] **Shortcut**: a shortcut set for **Copy the next available slots** in Settings › Join copies them from any app.
 
+## Updates
+
+- [ ] **Homebrew**: with Soon installed by Homebrew and a newer version published, Settings › About shows `brew update && brew upgrade soon` on one line; the copy button copies it (a checkmark confirms), and pasting it in Terminal updates Soon.
+
 ## Focus
 
 - [ ] With two shortcuts using **Set Focus** (on / off), chosen in Settings › Focus: Do Not Disturb turns on at the start of a meeting and off at the end.

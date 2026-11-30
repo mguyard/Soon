@@ -231,8 +231,25 @@ struct AboutPane: View {
         .frame(maxWidth: .infinity)
     }
 
+    /// Mise à jour par Homebrew : `brew update` d'abord, sinon Homebrew ne voit pas la nouvelle
+    /// version (il lit sa copie locale du tap).
+    static let homebrewUpgradeCommand = "brew update && brew upgrade soon"
+
     @ViewBuilder
     private var updateCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            updateSummary
+            if updates.available != nil && UpdateChecker.installedWithHomebrew {
+                HomebrewCommand(command: Self.homebrewUpgradeCommand)
+            }
+        }
+        .padding(16)
+        .glassEffect(updates.available != nil ? .regular.tint(Color(rgb: 0x6B5CF6).opacity(0.25)) : .regular,
+                     in: .rect(cornerRadius: 18))
+    }
+
+    @ViewBuilder
+    private var updateSummary: some View {
         HStack(spacing: 14) {
             if let release = updates.available {
                 AppTile(symbol: "arrow.down", colors: TilePalette.indigo, size: 44)
@@ -242,12 +259,7 @@ struct AboutPane: View {
                         .buttonStyle(.link).font(.callout)
                 }
                 Spacer()
-                if UpdateChecker.installedWithHomebrew {
-                    Text(verbatim: "brew upgrade soon")
-                        .font(.system(.callout, design: .monospaced)).textSelection(.enabled)
-                        .padding(.horizontal, 8).padding(.vertical, 4)
-                        .background(.quaternary, in: .rect(cornerRadius: 6))
-                } else {
+                if !UpdateChecker.installedWithHomebrew {
                     Button(L10n.t("Download")) { updates.openDownload() }.buttonStyle(.glassProminent)
                 }
             } else {
@@ -269,13 +281,44 @@ struct AboutPane: View {
                 }
             }
         }
-        .padding(16)
-        .glassEffect(updates.available != nil ? .regular.tint(Color(rgb: 0x6B5CF6).opacity(0.25)) : .regular,
-                     in: .rect(cornerRadius: 18))
     }
 
     private var lastCheckText: String {
         guard let date = updates.lastCheck else { return L10n.t("Never checked") }
         return L10n.f("Last checked: %@", date.formatted(date: .abbreviated, time: .shortened))
+    }
+}
+
+/// Commande Homebrew sur une ligne, avec un bouton qui la copie (une coche confirme la copie).
+struct HomebrewCommand: View {
+    let command: String
+    @State private var copied = false
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(verbatim: command)
+                .font(.system(.callout, design: .monospaced))
+                .textSelection(.enabled)
+                .lineLimit(1)
+            Spacer(minLength: 8)
+            Button {
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(command, forType: .string)
+                withAnimation { copied = true }
+                Task {
+                    try? await Task.sleep(for: .seconds(1.5))
+                    withAnimation { copied = false }
+                }
+            } label: {
+                Image(systemName: copied ? "checkmark" : "doc.on.doc")
+                    .contentTransition(.symbolEffect(.replace))
+                    .frame(width: 16)
+            }
+            .buttonStyle(.borderless)
+            .help(copied ? L10n.t("Copied") : L10n.t("Copy the command"))
+            .accessibilityLabel(L10n.t("Copy the command"))
+        }
+        .padding(.horizontal, 10).padding(.vertical, 6)
+        .background(.quaternary, in: .rect(cornerRadius: 8))
     }
 }
