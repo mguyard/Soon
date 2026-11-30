@@ -1,38 +1,60 @@
 # Changelog
 
-All notable changes to Soon. Versions follow [semantic versioning](https://semver.org). Release notes on GitHub list every merged pull request.
+All notable changes to Soon. Versions follow [semantic versioning](https://semver.org): a new feature raises the second number, fixes alone raise the last one. Each version lists its changes by kind, as in the release notes on GitHub:
+
+- ✨ **New features** (`feat` commits)
+- 🐞 **Bug fixes** (`fix` commits)
+- 🔧 **Maintenance** (tooling, documentation)
 
 ## 1.1.0 — 2026-11-30
+
+### ✨ New features
 
 - Alert: **Now** during the first minute after the start, then the header shows **Started 1:00 ago** in orange, counting.
 - Settings › Alerts › Remove the alert: 1 to 30 minutes after the start (5 by default), or never. The same delay limits snoozing and the catch-up after sleep.
 - Alerts stack like notifications, one card per meeting, even for simultaneous meetings: an unanswered alert no longer delays the next one. An alert is always removed at the latest at the end of its meeting.
 - Show a Test Alert shows two alerts, a few seconds apart.
-- Calendars: real accounts first, alphabetically, then On My Mac, Subscribed Calendars and Other.
 - Settings › Calendars › Titles to exclude: a list with + and − instead of a single comma-separated field.
 
+### 🐞 Bug fixes
+
+- Calendars: real accounts first, alphabetically, then On My Mac, Subscribed Calendars and Other.
+
 ## 1.0.4 — 2026-11-30
+
+### 🐞 Bug fixes
 
 - Agenda menu: hovering a meeting shows its calendar and account instead of repeating the title (the full title only when it is truncated).
 - Calendars are sorted alphabetically, accounts first, and the generic account names are translated (Other, Subscribed Calendars, On My Mac).
 
 ## 1.0.3 — 2026-11-30
 
+### 🐞 Bug fixes
+
 - Alert: the Join button stays blue (active) even when Soon isn't the frontmost app, which is almost always the case when the alert appears.
 - Welcome tour: the demo pointer fades out once a demo has played.
 
 ## 1.0.2 — 2026-11-30
 
+### 🐞 Bug fixes
+
 - Settings › About: when installed with Homebrew, the update card shows `brew update && brew upgrade soon` (without `brew update`, Homebrew doesn't see the new version), with a button to copy it.
 
 ## 1.0.1 — 2026-11-30
 
+### 🐞 Bug fixes
+
 - Events lasting 24 hours or more, even with times, count as all-day events: no more "in progress" meeting for three days during a conference.
+
+### 🔧 Maintenance
+
 - Offscreen diagnostics list the events hidden by the filters, with the reason.
 
 ## 1.0.0 — 2026-11-30
 
 First version.
+
+### ✨ New features
 
 - **Menu bar** (M1): time until the next meeting, with four display modes (countdown only by default, countdown and title, icon only, start time), optional time remaining during a meeting, lookahead window limited to today's meetings, tooltip with the next meeting and the daily summary. Monospaced digits, one refresh per minute.
 - **Calendars and filters** (M1): calendars grouped by account, new calendars enabled automatically, filters for all-day, declined, unanswered, tentative, "Free" events, events without attendees or without a video link, and title keywords.
