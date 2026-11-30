@@ -6,6 +6,12 @@ All notable changes to Soon. Versions follow [semantic versioning](https://semve
 - 🐞 **Bug fixes** (`fix` commits)
 - 🔧 **Maintenance** (tooling, documentation)
 
+## Unreleased
+
+### 🐞 Bug fixes
+
+- Menu: **Soon X is available…** opens Settings › About, where the new version is, instead of Settings › General.
+
 ## 1.1.2 — 2026-11-30
 
 ### 🐞 Bug fixes

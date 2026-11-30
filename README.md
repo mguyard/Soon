@@ -311,7 +311,7 @@ Something else? [Open an issue](https://github.com/mguyard/Soon/issues/new/choos
 
 ## Updating or uninstalling
 
-**Updating:** with Homebrew, run `brew update && brew upgrade`. Otherwise, download the [latest version](https://github.com/mguyard/Soon/releases/latest/download/Soon.dmg), quit Soon (menu › **Quit Soon**) and replace the app in Applications. When a new version is out, the Soon menu says so, and **Settings › About** offers the download (or the `brew upgrade soon` command if you installed with Homebrew).
+**Updating:** with Homebrew, run `brew update && brew upgrade`. Otherwise, download the [latest version](https://github.com/mguyard/Soon/releases/latest/download/Soon.dmg), quit Soon (menu › **Quit Soon**) and replace the app in Applications. When a new version is out, the Soon menu says so: click that line to open **Settings › About**, which offers the download (or, if you installed with Homebrew, the `brew update && brew upgrade soon` command, with a button to copy it).
 
 **Uninstalling:**
 

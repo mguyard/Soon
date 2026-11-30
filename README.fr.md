@@ -311,7 +311,7 @@ Autre chose ? [Ouvrez un ticket](https://github.com/mguyard/Soon/issues/new/choo
 
 ## Mettre à jour ou désinstaller
 
-**Mettre à jour :** avec Homebrew, lancez `brew update && brew upgrade`. Sinon, téléchargez la [dernière version](https://github.com/mguyard/Soon/releases/latest/download/Soon.dmg), quittez Soon (menu › **Quitter Soon**) et remplacez l'app dans Applications. Quand une nouvelle version sort, le menu de Soon l'annonce, et **Réglages › À propos** propose de la télécharger (ou la commande `brew upgrade soon` si vous avez installé avec Homebrew).
+**Mettre à jour :** avec Homebrew, lancez `brew update && brew upgrade`. Sinon, téléchargez la [dernière version](https://github.com/mguyard/Soon/releases/latest/download/Soon.dmg), quittez Soon (menu › **Quitter Soon**) et remplacez l'app dans Applications. Quand une nouvelle version sort, le menu de Soon l'annonce : cliquez sur cette ligne pour ouvrir **Réglages › À propos**, qui propose de la télécharger (ou, si vous avez installé avec Homebrew, la commande `brew update && brew upgrade soon`, avec un bouton pour la copier).
 
 **Désinstaller :**
 

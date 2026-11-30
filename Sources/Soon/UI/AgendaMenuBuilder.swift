@@ -61,6 +61,8 @@ struct AgendaContext {
     let freeSlots: () -> [DateInterval]
     let copySlots: ([DateInterval]) -> Void
     let openAvailability: () -> Void
+    /// Réglages › À propos, où se trouve la nouvelle version.
+    var openAbout: () -> Void = {}
     /// Compte de chaque calendrier (identifiant → « iCloud », « Exchange »…), pour la bulle d'aide.
     var calendarAccounts: [String: String] = [:]
 }
@@ -79,7 +81,7 @@ enum AgendaMenuBuilder {
         }
         menu.addItem(.separator())
         if let update = context.update {
-            menu.addItem(ActionMenuItem(L10n.f("Soon %@ is available…", update.version)) { context.openSettings() })
+            menu.addItem(ActionMenuItem(L10n.f("Soon %@ is available…", update.version)) { context.openAbout() })
         }
         menu.addItem(ActionMenuItem(L10n.t("Settings…"), key: ",") { context.openSettings() })
         if context.showDiagnostics {

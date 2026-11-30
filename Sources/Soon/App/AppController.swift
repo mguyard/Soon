@@ -404,6 +404,7 @@ final class AppController: ObservableObject {
             freeSlots: { [weak self] in self?.freeSlots() ?? [] },
             copySlots: { [weak self] in self?.copySlots($0) },
             openAvailability: { [weak self] in self?.openSettings(tab: .availability) },
+            openAbout: { [weak self] in self?.openSettings(tab: .about) },
             calendarAccounts: Dictionary(calendarService.calendars().map { ($0.id, $0.accountTitle) }, uniquingKeysWith: { first, _ in first }))
         AgendaMenuBuilder.build(menu, context: context)
     }
