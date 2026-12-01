@@ -10,7 +10,7 @@ Also create the **"Soon Code Signing"** certificate once (see [Signing](#signing
 
 ## Steps
 
-1. Check that `./Scripts/check.sh` passes. Bump `MARKETING_VERSION` in `project.yml`, with three numbers (for example `"1.2.0"`), then commit and push to `main`.
+1. Open a pull request `chore: bump version to X.Y.Z` that bumps `MARKETING_VERSION` in `project.yml`, with three numbers (for example `"1.2.0"`), and turns `## Unreleased` in `CHANGELOG.md` into `## X.Y.Z — YYYY-MM-DD`. Once `./Scripts/check.sh` passes, merge it, then update your local `main` (`git switch main && git pull`). Like every change, the bump goes through a pull request, never a direct push to `main`.
 
    Installed copies find the new version through the GitHub API (latest published Release, drafts and pre-releases ignored), at most once a day, and announce it in the menu and in Settings › About.
 2. Run:
@@ -26,9 +26,9 @@ The script:
 3. creates the `v<version>` tag and publishes the Release with:
    - the .dmg, under the stable name **`Soon.dmg`**, so that the README link
      `https://github.com/mguyard/Soon/releases/latest/download/Soon.dmg` always points to the latest version;
-   - notes: **What's new**, taken from the version's section of `CHANGELOG.md` (the script stops if there is none), installation instructions (in English, with a folded French version), SHA-256 checksum of the .dmg, and the merged pull requests listed by GitHub.
+   - notes: installation instructions (in English, with a folded French version), SHA-256 checksum of the .dmg, and the pull requests merged since the previous version, listed by GitHub.
      Changes are sorted (New features, Bug fixes…) according to the label of each pull request
-     (`.github/release.yml`). A commit pushed directly to `main`, without a PR, does not appear in this list;
+     (`.github/release.yml`), set from its title. This is why every change goes through a pull request: a commit pushed directly to `main` would not appear. `CHANGELOG.md` is not copied into the notes, which would repeat the same changes;
 4. updates the Homebrew cask (`Casks/soon.rb` in [mguyard/homebrew-tap](https://github.com/mguyard/homebrew-tap)) with the new version and checksum, so that `brew update && brew upgrade` offers it (Homebrew reads its local copy of the tap: `brew update` refreshes it). With `--draft`, this step is skipped, since the .dmg is not public yet: once the draft is published, update `version` and `sha256` in the cask by hand (the script prints both).
 
 You need [GitHub CLI](https://cli.github.com) signed in (`gh auth login`).
