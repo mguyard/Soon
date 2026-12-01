@@ -16,10 +16,13 @@ enum MeetingJoiner {
             return
         }
         if preferences.openInNativeApp, let native = NativeLinkRewriter.nativeURL(for: link),
-           NSWorkspace.shared.urlForApplication(toOpen: native) != nil {
-            Log.join.info("Ouverture dans l'app \(link.provider.rawValue, privacy: .public)")
-            NSWorkspace.shared.open(native)
-            return
+           let app = NSWorkspace.shared.urlForApplication(toOpen: native) {
+            if !NativeLinkRewriter.isInTrash(app) {
+                Log.join.info("Ouverture dans l'app \(link.provider.rawValue, privacy: .public)")
+                NSWorkspace.shared.open(native)
+                return
+            }
+            Log.join.info("App \(link.provider.rawValue, privacy: .public) dans la Corbeille : lien web")
         }
         openWeb(link.webURL, browser: preferences.browserBundleID)
     }

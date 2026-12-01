@@ -280,7 +280,7 @@ Check that the link is in the event's URL, location or notes in Calendar. Some s
 <details>
 <summary><strong>Teams opens in the browser</strong></summary>
 
-Check that **Open in the native app when available** is on in **Settings › Join** and that Microsoft Teams is installed. Only links of the `teams.microsoft.com/l/meetup-join/…` form open directly in the app; the others go through the browser, which then offers the app.
+Check that **Open in the native app when available** is on in **Settings › Join** and that Microsoft Teams is installed. An app left in the Trash doesn't count: Soon then opens the browser.
 </details>
 
 <details>

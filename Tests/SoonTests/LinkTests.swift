@@ -123,11 +123,34 @@ struct NativeLinkRewriterTests {
         #expect(native("https://example.zoom.us/my/marie", .zoom) == nil)
     }
 
-    @Test("Teams : même chemin et même requête")
+    @Test("Teams : msteams:// avec le même domaine, le même chemin et la même requête")
     func teams() {
         #expect(native("https://teams.microsoft.com/l/meetup-join/19%3ameeting_x%40thread.v2/0?context=%7b%22Tid%22%7d", .teams)
-                == "msteams:/l/meetup-join/19%3ameeting_x%40thread.v2/0?context=%7b%22Tid%22%7d")
-        #expect(native("https://teams.microsoft.com/meet/123?p=abc", .teams) == nil)
+                == "msteams://teams.microsoft.com/l/meetup-join/19%3ameeting_x%40thread.v2/0?context=%7b%22Tid%22%7d")
+        #expect(native("https://teams.microsoft.com/meet/12345678901234?p=AbCdEf", .teams)
+                == "msteams://teams.microsoft.com/meet/12345678901234?p=AbCdEf")
+        #expect(native("https://teams.cloud.microsoft/meet/12345678901234?p=AbCdEf", .teams)
+                == "msteams://teams.cloud.microsoft/meet/12345678901234?p=AbCdEf")
+        #expect(native("https://teams.live.com/meet/9876543210987?p=ZyXwVu", .teams)
+                == "msteams://teams.live.com/meet/9876543210987?p=ZyXwVu")
+        #expect(native("https://gov.teams.microsoft.us/l/meetup-join/19%3ameeting_x%40thread.v2/0", .teams)
+                == "msteams://gov.teams.microsoft.us/l/meetup-join/19%3ameeting_x%40thread.v2/0")
+        #expect(native("msteams:/l/meetup-join/19%3ameeting_x%40thread.v2/0", .teams)
+                == "msteams:/l/meetup-join/19%3ameeting_x%40thread.v2/0")
+    }
+
+    @Test("Teams : rien hors d'un lien de réunion Teams (lien proposé par l'IA, options de réunion)")
+    func teamsOtherHosts() {
+        #expect(native("https://video.example.org/salle/4821", .teams) == nil)
+        #expect(native("https://teams.microsoft.com/meetingOptions/?organizerId=x", .teams) == nil)
+    }
+
+    @Test("App dans la Corbeille : ignorée")
+    func trashedApp() {
+        #expect(NativeLinkRewriter.isInTrash(URL(fileURLWithPath: "/Users/marie/.Trash/Microsoft Teams.app")))
+        #expect(NativeLinkRewriter.isInTrash(URL(fileURLWithPath: "/Volumes/Data/.Trashes/501/Microsoft Teams.app")))
+        #expect(!NativeLinkRewriter.isInTrash(URL(fileURLWithPath: "/Applications/Microsoft Teams.app")))
+        #expect(!NativeLinkRewriter.isInTrash(URL(fileURLWithPath: "/Users/marie/Applications/zoom.us.app")))
     }
 
     @Test("Webex, et rien pour les autres services")

@@ -34,12 +34,20 @@ enum NativeLinkRewriter {
         return components.url
     }
 
-    /// https://teams.microsoft.com/l/meetup-join/… → msteams:/l/meetup-join/… (même chemin, même requête).
+    /// https://<domaine Teams>/… → msteams://<domaine Teams>/… (même domaine, chemin et requête) :
+    /// Teams ouvre ainsi les liens courts (/meet/<id>?p=…) comme les anciens (/l/meetup-join/…).
+    /// Seulement pour un domaine Teams : un lien proposé par l'IA sous le nom « Teams » peut mener ailleurs.
     private static func teams(_ url: URL) -> URL? {
-        let text = url.absoluteString
-        guard let range = text.range(of: "://teams.microsoft.com/l/meetup-join/", options: .caseInsensitive) else { return nil }
-        let rest = text[text.index(range.lowerBound, offsetBy: "://teams.microsoft.com".count)...]
-        return URL(string: "msteams:" + rest)
+        guard MeetingLinkDetector.provider(for: url) == .teams,
+              var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
+        components.scheme = "msteams"
+        return components.url
+    }
+
+    /// App placée dans la Corbeille sans être effacée : macOS la désigne encore pour ouvrir
+    /// son schéma (msteams:, zoommtg:…). Soon garde alors le lien web.
+    static func isInTrash(_ appURL: URL) -> Bool {
+        appURL.standardizedFileURL.pathComponents.contains { $0 == ".Trash" || $0 == ".Trashes" }
     }
 
     /// https://<site>.webex.com/… → webex://<site>.webex.com/…
