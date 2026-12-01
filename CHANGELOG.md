@@ -6,7 +6,7 @@ All notable changes to Soon. Versions follow [semantic versioning](https://semve
 - 🐞 **Bug fixes** (`fix` commits)
 - 🔧 **Maintenance** (tooling, documentation)
 
-## Unreleased
+## 1.1.4 — 2026-12-01
 
 ### 🐞 Bug fixes
 
