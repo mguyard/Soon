@@ -6,6 +6,12 @@ All notable changes to Soon. Versions follow [semantic versioning](https://semve
 - 🐞 **Bug fixes** (`fix` commits)
 - 🔧 **Maintenance** (tooling, documentation)
 
+## Unreleased
+
+### 🐞 Bug fixes
+
+- Teams: every Teams link opens in the app when it is installed, including the short `teams.microsoft.com/meet/…` links that replace `…/l/meetup-join/…` ones, and `teams.cloud.microsoft`, `teams.live.com` and government cloud links. They used to open in the browser. An app left in the Trash is ignored: the link then opens in the browser.
+
 ## 1.1.3 — 2026-11-30
 
 ### 🐞 Bug fixes

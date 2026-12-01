@@ -280,7 +280,7 @@ Vérifiez que le lien figure dans l'URL, le lieu ou les notes de l'évènement d
 <details>
 <summary><strong>Teams s'ouvre dans le navigateur</strong></summary>
 
-Vérifiez que **Ouvrir dans l'app native si possible** est activé dans **Réglages › Rejoindre** et que Microsoft Teams est installé. Seuls les liens de la forme `teams.microsoft.com/l/meetup-join/…` s'ouvrent directement dans l'app ; les autres passent par le navigateur, qui propose alors l'app.
+Vérifiez que **Ouvrir dans l'app native si possible** est activé dans **Réglages › Rejoindre** et que Microsoft Teams est installé. Une app restée dans la Corbeille ne compte pas : Soon ouvre alors le navigateur.
 </details>
 
 <details>
